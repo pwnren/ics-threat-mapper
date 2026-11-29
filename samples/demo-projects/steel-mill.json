@@ -1,0 +1,1683 @@
+{
+  "format": "ics-threat-project-2",
+  "name": "Demo – Steel Manufacturing Mill",
+  "body": {
+    "flows": [
+      {
+        "source": "STL-BUS",
+        "destination": "STL-EXT",
+        "protocol": "HTTPS",
+        "status": "Observed allowed",
+        "evidence": "STL-FLOW-01: Fictional HTTPS communications record"
+      },
+      {
+        "source": "STL-BUS",
+        "destination": "STL-JUMP",
+        "protocol": "RDP",
+        "status": "Observed allowed",
+        "evidence": "STL-FLOW-02: Fictional RDP communications record"
+      },
+      {
+        "source": "STL-JUMP",
+        "destination": "STL-ENG",
+        "protocol": "RDP",
+        "status": "Observed allowed",
+        "evidence": "STL-FLOW-03: Fictional RDP communications record"
+      },
+      {
+        "source": "STL-ENG",
+        "destination": "STL-CTRL",
+        "protocol": "EtherNet/IP",
+        "status": "Observed allowed",
+        "evidence": "STL-FLOW-04: Fictional EtherNet/IP communications record"
+      },
+      {
+        "source": "STL-HMI",
+        "destination": "STL-CTRL",
+        "protocol": "EtherNet/IP",
+        "status": "Observed allowed",
+        "evidence": "STL-FLOW-05: Fictional EtherNet/IP communications record"
+      },
+      {
+        "source": "STL-CTRL",
+        "destination": "STL-IO",
+        "protocol": "EtherNet/IP",
+        "status": "Observed allowed",
+        "evidence": "STL-FLOW-06: Fictional EtherNet/IP communications record"
+      },
+      {
+        "source": "STL-HMI",
+        "destination": "STL-HIST",
+        "protocol": "OPC UA",
+        "status": "Observed allowed",
+        "evidence": "STL-FLOW-07: Fictional OPC UA communications record"
+      },
+      {
+        "source": "STL-CTRL",
+        "destination": "STL-SENSOR",
+        "protocol": "Field I/O",
+        "status": "Planned",
+        "evidence": "STL-FLOW-08: Fictional Field I/O communications record"
+      },
+      {
+        "source": "STL-IO",
+        "destination": "STL-ACT",
+        "protocol": "Field I/O",
+        "status": "Planned",
+        "evidence": "STL-FLOW-09: Fictional Field I/O communications record"
+      },
+      {
+        "source": "STL-SW",
+        "destination": "STL-FW",
+        "protocol": "SSH",
+        "status": "Planned",
+        "evidence": "STL-FLOW-10: Fictional SSH communications record"
+      },
+      {
+        "source": "STL-BUS",
+        "destination": "STL-CTRL",
+        "protocol": "EtherNet/IP",
+        "status": "Observed allowed",
+        "evidence": "STL-BOUNDARY-01: Fictional recorded boundary exception"
+      },
+      {
+        "source": "STL-EXT",
+        "destination": "STL-CTRL",
+        "protocol": "EtherNet/IP",
+        "status": "Observed blocked",
+        "evidence": "STL-BOUNDARY-02: Fictional blocked traffic"
+      },
+      {
+        "source": "STL-QA",
+        "destination": "STL-MES",
+        "protocol": "HTTPS",
+        "status": "Observed blocked",
+        "evidence": "STL-FLOW-13: Order data boundary log (fictional)"
+      },
+      {
+        "source": "STL-MES",
+        "destination": "STL-HIST",
+        "protocol": "OPC UA",
+        "status": "Observed allowed",
+        "evidence": "STL-FLOW-14: MES data subscription (fictional)"
+      },
+      {
+        "source": "STL-FTDIR",
+        "destination": "STL-HMI2",
+        "protocol": "HTTPS",
+        "status": "Observed allowed",
+        "evidence": "STL-FLOW-15: Directory communication (fictional)"
+      },
+      {
+        "source": "STL-HMI2",
+        "destination": "STL-PLC2",
+        "protocol": "EtherNet/IP",
+        "status": "Observed allowed",
+        "evidence": "STL-FLOW-16: Finishing cell inventory (fictional)"
+      },
+      {
+        "source": "STL-PLC2",
+        "destination": "STL-DRIVE",
+        "protocol": "EtherNet/IP",
+        "status": "Observed allowed",
+        "evidence": "STL-FLOW-17: Drive status inventory (fictional)"
+      },
+      {
+        "source": "STL-PLC2",
+        "destination": "STL-TEMP",
+        "protocol": "Field I/O",
+        "status": "Planned",
+        "evidence": "STL-FLOW-18: I/O design sheet (fictional)"
+      },
+      {
+        "source": "STL-ENG",
+        "destination": "STL-PLC2",
+        "protocol": "EtherNet/IP",
+        "status": "Observed allowed",
+        "evidence": "STL-FLOW-19: Change workstation session (fictional)"
+      },
+      {
+        "source": "STL-SW",
+        "destination": "STL-HMI2",
+        "protocol": "SSH",
+        "status": "Observed blocked",
+        "evidence": "STL-FLOW-20: Management boundary review (fictional)"
+      }
+    ],
+    "evidence": [
+      {
+        "source": "STL-IDS-ALERT-01.txt",
+        "timestamp": "2026-11-12T14:00:00+00:00",
+        "sha256": "28d6c063ff058fc5ac4bae86d64c2afc0df00e55f1fb4987581450ca40c3162c",
+        "text": "Port scan detected on the rolling control network."
+      },
+      {
+        "source": "STL-CONTROLLER-AUDIT-02.txt",
+        "timestamp": "2026-11-12T14:07:00+00:00",
+        "sha256": "26cf3f91445fe3ec3265d6541cd805a544ae5b9913444a76a3189e582e5bf880",
+        "text": "Unauthorized online edit detected on the rolling PLC. PLC logic was modified."
+      },
+      {
+        "source": "STL-OPERATOR-JOURNAL-03.txt",
+        "timestamp": "2026-11-12T14:14:00+00:00",
+        "sha256": "850fcf1d4850bffcc76c64ae9f915981dcee024d0a5c91c9fb63f66ec8b77d93",
+        "text": "Mill speed setpoint was modified outside the change window."
+      },
+      {
+        "source": "STL-REMOTE-ACCESS-04.txt",
+        "timestamp": "2026-11-12T14:21:00+00:00",
+        "sha256": "cdd94ba7526e42e17655d24274b629e3450ff1c0413a7cf788750c9cd9f7d91c",
+        "text": "RDP connection observed to engineering workstation."
+      },
+      {
+        "source": "STL-CHANGE-REVIEW-05.txt",
+        "timestamp": "2026-11-12T14:28:00+00:00",
+        "sha256": "926d4a73715deb3aec0c33a1516bfa80ad60350c1373401bd6c682f5c9d2f88e",
+        "text": "Changed operating mode reported for the finishing controller."
+      },
+      {
+        "source": "STL-SENSOR-REVIEW-06.txt",
+        "timestamp": "2026-11-12T14:35:00+00:00",
+        "sha256": "7594c6bce6c292bb1ca17cee7abaac52e312d0b52ac8f12e571a56a69f466ac2",
+        "text": "Network sniffing reported in the workstation investigation."
+      }
+    ],
+    "coverage": [
+      {
+        "technique": "T0846.001",
+        "level": "1",
+        "status": "Validated",
+        "implementation": "Tested",
+        "telemetry": "Fictional ids record",
+        "test": "STL-DEMO-TEST-01 (simulated)",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0843.002",
+        "level": "1",
+        "status": "Gap",
+        "implementation": "Planned",
+        "telemetry": "Fictional controller record",
+        "test": "",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0889",
+        "level": "1",
+        "status": "Partial",
+        "implementation": "Implemented",
+        "telemetry": "Fictional controller record",
+        "test": "",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0836",
+        "level": "1",
+        "status": "Validated",
+        "implementation": "Tested",
+        "telemetry": "Fictional operator record",
+        "test": "STL-DEMO-TEST-04 (simulated)",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0886",
+        "level": "2",
+        "status": "Validated",
+        "implementation": "Tested",
+        "telemetry": "Fictional remote record",
+        "test": "STL-DEMO-TEST-05 (simulated)",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0858",
+        "level": "1",
+        "status": "Gap",
+        "implementation": "Planned",
+        "telemetry": "Fictional change record",
+        "test": "",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0842",
+        "level": "2",
+        "status": "Validated",
+        "implementation": "Tested",
+        "telemetry": "Fictional sensor record",
+        "test": "STL-DEMO-TEST-07 (simulated)",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Compare rolling PLC logic with approved baseline",
+        "finding": "Unauthorized controller change review",
+        "owner": "Controls engineering",
+        "due": "2026-12-05",
+        "status": "In progress",
+        "notes": "Fictional training task; no production change authorized."
+      },
+      {
+        "title": "Review enterprise boundary exception",
+        "finding": "Enterprise-to-controller boundary exception",
+        "owner": "Demo network team",
+        "due": "2026-12-08",
+        "status": "Open",
+        "notes": "Fictional training task; no production change authorized."
+      },
+      {
+        "title": "Document controller change detection gap",
+        "finding": "Controller change logging",
+        "owner": "Demo security team",
+        "due": "2026-12-11",
+        "status": "Blocked",
+        "notes": "Fictional training task; no production change authorized."
+      },
+      {
+        "title": "Reconcile finishing controller mode event",
+        "finding": "Finishing controller mode change",
+        "owner": "Mill controls engineering",
+        "due": "2026-12-14",
+        "status": "Open",
+        "notes": "Fictional training task; no production change authorized."
+      },
+      {
+        "title": "Review workstation capture evidence",
+        "finding": "Unverified workstation packet capture",
+        "owner": "OT detection team",
+        "due": "2026-12-17",
+        "status": "Complete",
+        "notes": "Fictional training task; simulated completion only."
+      },
+      {
+        "title": "Record remote access work order review",
+        "finding": "Remote access session reconciliation",
+        "owner": "Remote access administrator",
+        "due": "2026-12-20",
+        "status": "Complete",
+        "notes": "Fictional training task; simulated completion only."
+      },
+      {
+        "title": "Schedule independent rolling cell detection test",
+        "finding": "Controller change logging",
+        "owner": "Demo security team",
+        "due": "2026-12-23",
+        "status": "Open",
+        "notes": "Fictional training task; no production change authorized."
+      }
+    ],
+    "asset_techniques": [
+      {
+        "asset": "STL-CTRL",
+        "domain": "ICS",
+        "technique": "T0846.001",
+        "status": "Confirmed",
+        "evidence": "STL-IDS-ALERT-01.txt (fictional)"
+      },
+      {
+        "asset": "STL-CTRL",
+        "domain": "ICS",
+        "technique": "T0843.002",
+        "status": "Confirmed",
+        "evidence": "STL-CONTROLLER-AUDIT-02.txt (fictional)"
+      },
+      {
+        "asset": "STL-CTRL",
+        "domain": "ICS",
+        "technique": "T0889",
+        "status": "Confirmed",
+        "evidence": "STL-CONTROLLER-AUDIT-02.txt (fictional)"
+      },
+      {
+        "asset": "STL-CTRL",
+        "domain": "ICS",
+        "technique": "T0836",
+        "status": "Confirmed",
+        "evidence": "STL-OPERATOR-JOURNAL-03.txt (fictional)"
+      },
+      {
+        "asset": "STL-ENG",
+        "domain": "ICS",
+        "technique": "T0886",
+        "status": "Candidate",
+        "evidence": "STL-REMOTE-ACCESS-04.txt (fictional)"
+      },
+      {
+        "asset": "STL-PLC2",
+        "domain": "ICS",
+        "technique": "T0858",
+        "status": "Candidate",
+        "evidence": "STL-CHANGE-REVIEW-05.txt (fictional)"
+      },
+      {
+        "asset": "STL-HMI2",
+        "domain": "ICS",
+        "technique": "T0842",
+        "status": "Candidate",
+        "evidence": "STL-SENSOR-REVIEW-06.txt (fictional)"
+      }
+    ],
+    "findings": [
+      {
+        "title": "Unauthorized controller change review",
+        "detail": "Synthetic online-edit alert and setpoint change require comparison with approved logic baseline.",
+        "reference": "STL-CONTROLLER-AUDIT-02.txt",
+        "priority": "High",
+        "owner": "Controls engineering"
+      },
+      {
+        "title": "Enterprise-to-controller boundary exception",
+        "detail": "Fictional recorded flow contradicts the declared zone policy; validate enforcement and actual reachability.",
+        "reference": "STL-BOUNDARY-01",
+        "priority": "High",
+        "owner": "Demo network team"
+      },
+      {
+        "title": "Controller change logging",
+        "detail": "Detection coverage is incomplete in the synthetic assessment.",
+        "reference": "Coverage records",
+        "priority": "Medium",
+        "owner": "Demo security team"
+      },
+      {
+        "title": "Finishing controller mode change",
+        "detail": "Review the fictional operating mode event against the approved maintenance record.",
+        "reference": "STL-CHANGE-REVIEW-05.txt",
+        "priority": "High",
+        "owner": "Mill controls engineering"
+      },
+      {
+        "title": "Unverified workstation packet capture",
+        "detail": "Review the reported network sniffing evidence and engineering host inventory.",
+        "reference": "STL-SENSOR-REVIEW-06.txt",
+        "priority": "Medium",
+        "owner": "OT detection team"
+      },
+      {
+        "title": "Remote access session reconciliation",
+        "detail": "Match the jump host session to an authorized work order.",
+        "reference": "STL-REMOTE-ACCESS-04.txt",
+        "priority": "Low",
+        "owner": "Remote access administrator"
+      }
+    ],
+    "zones": [
+      {
+        "name": "External",
+        "site": "Demo Steel Mill",
+        "slt": "1",
+        "sla": "1",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "Business",
+        "site": "Demo Steel Mill",
+        "slt": "2",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "DMZ",
+        "site": "Demo Steel Mill",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "OT Operations",
+        "site": "Demo Steel Mill",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "Rolling Control",
+        "site": "Demo Steel Mill",
+        "slt": "3",
+        "sla": "1",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "Physical Process",
+        "site": "Demo Steel Mill",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "Safety Systems",
+        "site": "Demo Steel Mill",
+        "slt": "4",
+        "sla": "2",
+        "sl_evidence": "Fictional zone workshop record",
+        "notes": "Illustrative assessment, not certification."
+      }
+    ],
+    "rules": [
+      {
+        "phrase": "finishing controller mode alert",
+        "technique": "T0858",
+        "notes": "Illustrative sector-specific literal rule; suppressed until reviewed.",
+        "required": "controller",
+        "optional": "alert",
+        "exclude": "approved maintenance",
+        "protocol": "EtherNet/IP",
+        "proximity": "100",
+        "suppressed": "Yes"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "cve": "DEMO-ONLY (not a CVE)",
+        "asset": "STL-CTRL",
+        "severity": "Unknown",
+        "kev": "Unknown",
+        "status": "Review",
+        "notes": "Placeholder for firmware advisory review; no real CVE, KEV status, or affected product claimed.",
+        "epss": "",
+        "percentile": "",
+        "intel_date": "",
+        "intel_summary": "Unvalidated fictional placeholder."
+      },
+      {
+        "cve": "DEMO-ONLY (not a CVE)",
+        "asset": "STL-PLC2",
+        "severity": "Unknown",
+        "kev": "Unknown",
+        "status": "Review",
+        "notes": "Fictional firmware advisory review placeholder; no real CVE or affected equipment asserted.",
+        "epss": "",
+        "percentile": "",
+        "intel_date": "",
+        "intel_summary": "Unvalidated fictional placeholder."
+      },
+      {
+        "cve": "DEMO-ONLY (not a CVE)",
+        "asset": "STL-FTDIR",
+        "severity": "Unknown",
+        "kev": "Unknown",
+        "status": "Review",
+        "notes": "Fictional firmware advisory review placeholder; no real CVE or affected equipment asserted.",
+        "epss": "",
+        "percentile": "",
+        "intel_date": "",
+        "intel_summary": "Unvalidated fictional placeholder."
+      }
+    ],
+    "controls": [
+      {
+        "title": "Review industrial zone policy",
+        "framework": "IEC 62443",
+        "reference": "Original prompt; reference only",
+        "asset": "Rolling Control",
+        "status": "Partial",
+        "evidence": "Fictional assessment record."
+      },
+      {
+        "title": "Review approved controller backups",
+        "framework": "NIST SP 800-82",
+        "reference": "Original prompt; reference only",
+        "asset": "STL-CTRL",
+        "status": "Implemented",
+        "evidence": "Fictional assessment record."
+      },
+      {
+        "title": "Validate anomaly monitoring",
+        "framework": "D3FEND for OT",
+        "reference": "Analyst-authored prompt; no official mapping asserted",
+        "asset": "STL-HMI",
+        "status": "Gap",
+        "evidence": "Fictional assessment record."
+      },
+      {
+        "title": "Verify rolling controller baseline",
+        "framework": "NIST SP 800-82",
+        "reference": "Original analyst-authored prompt; reference only",
+        "asset": "STL-CTRL",
+        "status": "Partial",
+        "evidence": "Controller audit and backup manifest (fictional)."
+      },
+      {
+        "title": "Review engineering change permissions",
+        "framework": "Internal",
+        "reference": "Original analyst-authored prompt; reference only",
+        "asset": "STL-ENG",
+        "status": "Gap",
+        "evidence": "Fictional change review (fictional)."
+      },
+      {
+        "title": "Record finishing cell monitoring test",
+        "framework": "D3FEND for OT",
+        "reference": "Original analyst-authored prompt; reference only",
+        "asset": "STL-HMI2",
+        "status": "Implemented",
+        "evidence": "Fictional offline detection test (fictional)."
+      }
+    ],
+    "policies": [
+      {
+        "source": "Business",
+        "destination": "External",
+        "protocol": "HTTPS",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "2",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Business",
+        "destination": "DMZ",
+        "protocol": "RDP",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "DMZ",
+        "destination": "Rolling Control",
+        "protocol": "RDP",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Rolling Control",
+        "destination": "OT Operations",
+        "protocol": "OPC UA",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Rolling Control",
+        "destination": "Physical Process",
+        "protocol": "Field I/O",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "OT Operations",
+        "destination": "DMZ",
+        "protocol": "SSH",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "External",
+        "destination": "Rolling Control",
+        "protocol": "Any",
+        "decision": "Deny",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Business",
+        "destination": "Rolling Control",
+        "protocol": "Any",
+        "decision": "Deny",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Rolling Control",
+        "destination": "Business",
+        "protocol": "Any",
+        "decision": "Deny",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Rolling Control",
+        "destination": "Safety Systems",
+        "protocol": "Any",
+        "decision": "Deny",
+        "notes": "Illustrative isolation policy; no live verification.",
+        "slt": "4",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop"
+      },
+      {
+        "source": "Business",
+        "destination": "OT Operations",
+        "protocol": "HTTPS",
+        "decision": "Deny",
+        "notes": "Fictional declared communication policy",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo policy review"
+      },
+      {
+        "source": "OT Operations",
+        "destination": "Rolling Control",
+        "protocol": "HTTPS",
+        "decision": "Allow",
+        "notes": "Fictional declared communication policy",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo policy review"
+      },
+      {
+        "source": "OT Operations",
+        "destination": "Rolling Control",
+        "protocol": "SSH",
+        "decision": "Deny",
+        "notes": "Fictional declared communication policy",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo policy review"
+      }
+    ],
+    "intel_links": [
+      {
+        "domain": "ics",
+        "reference": "T0846.001",
+        "name": "Remote System Discovery: Port Scan",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0846/001/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0843.002",
+        "name": "Program Download: Online Edit",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0843/002/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0889",
+        "name": "Modify Program",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0889/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0836",
+        "name": "Modify Parameter",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0836/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0886",
+        "name": "Remote Services",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0886/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0858",
+        "name": "Change Operating Mode",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0858/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0842",
+        "name": "Network Sniffing",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0842/",
+        "notes": "Reference for fictional assessment."
+      }
+    ],
+    "assets": [
+      {
+        "name": "STL-EXT",
+        "type": "Server",
+        "level": "5",
+        "zone": "External",
+        "ip": "192.0.2.1",
+        "subnet": "192.0.2.0/27",
+        "vlan": "50",
+        "vrf": "BUS",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "Medium",
+        "notes": "External business service | Synthetic asset; no live data.",
+        "hostname": "stl-ext",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "",
+        "location": "Demo Steel Mill / External",
+        "owner": "Demo network team",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-001",
+        "gateway": "192.0.2.30",
+        "mac": "02:00:00:01:00:01"
+      },
+      {
+        "name": "STL-BUS",
+        "type": "Server",
+        "level": "4",
+        "zone": "Business",
+        "ip": "192.0.2.33",
+        "subnet": "192.0.2.32/27",
+        "vlan": "40",
+        "vrf": "BUS",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "Medium",
+        "notes": "Business email / ERP | Synthetic asset; no live data.",
+        "hostname": "stl-bus",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "",
+        "location": "Demo Steel Mill / Business",
+        "owner": "Demo network team",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-002",
+        "gateway": "192.0.2.62",
+        "mac": "02:00:00:01:00:02"
+      },
+      {
+        "name": "STL-FW",
+        "type": "Firewall",
+        "level": "3.5",
+        "zone": "DMZ",
+        "ip": "192.0.2.65",
+        "subnet": "192.0.2.64/27",
+        "vlan": "35",
+        "vrf": "IDMZ",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "High",
+        "notes": "Industrial firewall management | Synthetic asset; no live data.",
+        "hostname": "stl-fw",
+        "model": "Demo Firewall",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "",
+        "location": "Demo Steel Mill / DMZ",
+        "owner": "Demo network team",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-003",
+        "gateway": "192.0.2.94",
+        "mac": "02:00:00:01:00:03"
+      },
+      {
+        "name": "STL-JUMP",
+        "type": "Server",
+        "level": "3.5",
+        "zone": "DMZ",
+        "ip": "192.0.2.66",
+        "subnet": "192.0.2.64/27",
+        "vlan": "35",
+        "vrf": "IDMZ",
+        "vendor": "Fictional demo equipment",
+        "protocol": "RDP",
+        "criticality": "High",
+        "notes": "Approved jump server | Synthetic asset; no live data.",
+        "hostname": "stl-jump",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "",
+        "location": "Demo Steel Mill / DMZ",
+        "owner": "Demo network team",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-004",
+        "gateway": "192.0.2.94",
+        "mac": "02:00:00:01:00:04"
+      },
+      {
+        "name": "STL-HIST",
+        "type": "Historian",
+        "level": "3",
+        "zone": "OT Operations",
+        "ip": "192.0.2.97",
+        "subnet": "192.0.2.96/27",
+        "vlan": "30",
+        "vrf": "OT",
+        "vendor": "Fictional demo equipment",
+        "protocol": "OPC UA",
+        "criticality": "High",
+        "notes": "Production historian | Synthetic asset; no live data.",
+        "hostname": "stl-hist",
+        "model": "Demo Historian",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "",
+        "location": "Demo Steel Mill / OT Operations",
+        "owner": "Controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-005",
+        "gateway": "192.0.2.126",
+        "mac": "02:00:00:01:00:05"
+      },
+      {
+        "name": "STL-SW",
+        "type": "Switch",
+        "level": "3",
+        "zone": "OT Operations",
+        "ip": "192.0.2.98",
+        "subnet": "192.0.2.96/27",
+        "vlan": "30",
+        "vrf": "OT",
+        "vendor": "Fictional demo equipment",
+        "protocol": "SSH",
+        "criticality": "High",
+        "notes": "OT distribution switch | Synthetic asset; no live data.",
+        "hostname": "stl-sw",
+        "model": "Demo Switch",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "",
+        "location": "Demo Steel Mill / OT Operations",
+        "owner": "Controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-006",
+        "gateway": "192.0.2.126",
+        "mac": "02:00:00:01:00:06"
+      },
+      {
+        "name": "STL-HMI",
+        "type": "HMI",
+        "level": "2",
+        "zone": "Rolling Control",
+        "ip": "192.0.2.129",
+        "subnet": "192.0.2.128/27",
+        "vlan": "20",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "EtherNet/IP",
+        "criticality": "High",
+        "notes": "Mill HMI | Synthetic asset; no live data.",
+        "hostname": "stl-hmi",
+        "model": "Demo HMI",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "Rolling Mill",
+        "location": "Demo Steel Mill / Rolling Control",
+        "owner": "Controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-007",
+        "gateway": "192.0.2.158",
+        "mac": "02:00:00:01:00:07"
+      },
+      {
+        "name": "STL-ENG",
+        "type": "Engineering workstation",
+        "level": "2",
+        "zone": "Rolling Control",
+        "ip": "192.0.2.130",
+        "subnet": "192.0.2.128/27",
+        "vlan": "20",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "EtherNet/IP, RDP",
+        "criticality": "High",
+        "notes": "FactoryTalk engineering | Synthetic asset; no live data.",
+        "hostname": "stl-eng",
+        "model": "Demo Engineering workstation",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "Rolling Mill",
+        "location": "Demo Steel Mill / Rolling Control",
+        "owner": "Controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-008",
+        "gateway": "192.0.2.158",
+        "mac": "02:00:00:01:00:08"
+      },
+      {
+        "name": "STL-CTRL",
+        "type": "PLC",
+        "level": "1",
+        "zone": "Rolling Control",
+        "ip": "192.0.2.161",
+        "subnet": "192.0.2.160/27",
+        "vlan": "10",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "EtherNet/IP",
+        "criticality": "Critical",
+        "notes": "Rolling PLC | Synthetic asset; no live data.",
+        "hostname": "stl-ctrl",
+        "model": "Demo PLC",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "Rolling Mill",
+        "location": "Demo Steel Mill / Rolling Control",
+        "owner": "Controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "STL-DEMO-009",
+        "gateway": "192.0.2.190",
+        "mac": "02:00:00:01:00:09"
+      },
+      {
+        "name": "STL-IO",
+        "type": "Remote I/O",
+        "level": "1",
+        "zone": "Rolling Control",
+        "ip": "192.0.2.162",
+        "subnet": "192.0.2.160/27",
+        "vlan": "10",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "EtherNet/IP",
+        "criticality": "High",
+        "notes": "Remote I/O rack | Synthetic asset; no live data.",
+        "hostname": "stl-io",
+        "model": "Demo Remote I/O",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "Rolling Mill",
+        "location": "Demo Steel Mill / Rolling Control",
+        "owner": "Controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-010",
+        "gateway": "192.0.2.190",
+        "mac": "02:00:00:01:00:0a"
+      },
+      {
+        "name": "STL-SENSOR",
+        "type": "Sensor",
+        "level": "0",
+        "zone": "Physical Process",
+        "ip": "",
+        "subnet": "",
+        "vlan": "",
+        "vrf": "",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Field I/O",
+        "criticality": "Critical",
+        "notes": "Mill speed encoder | Synthetic asset; no live data.",
+        "hostname": "",
+        "model": "Demo Sensor",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "Rolling Mill",
+        "location": "Demo Steel Mill / Physical Process",
+        "owner": "Controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "STL-DEMO-011"
+      },
+      {
+        "name": "STL-ACT",
+        "type": "Drive",
+        "level": "0",
+        "zone": "Physical Process",
+        "ip": "",
+        "subnet": "",
+        "vlan": "",
+        "vrf": "",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Field I/O",
+        "criticality": "Critical",
+        "notes": "Mill drive | Synthetic asset; no live data.",
+        "hostname": "",
+        "model": "Demo Drive",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "Rolling Mill",
+        "location": "Demo Steel Mill / Physical Process",
+        "owner": "Controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "STL-DEMO-012"
+      },
+      {
+        "name": "STL-MES",
+        "type": "Server",
+        "level": "3",
+        "zone": "OT Operations",
+        "ip": "192.0.2.99",
+        "subnet": "192.0.2.96/27",
+        "vlan": "30",
+        "vrf": "OT",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "High",
+        "notes": "Production scheduling MES | Fictional asset.",
+        "hostname": "stl-mes",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "OT Operations",
+        "location": "Demo Steel Mill / OT Operations",
+        "owner": "Mill controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-013",
+        "gateway": "192.0.2.126",
+        "mac": "02:00:00:01:00:0d"
+      },
+      {
+        "name": "STL-FTDIR",
+        "type": "FactoryTalk",
+        "level": "3",
+        "zone": "OT Operations",
+        "ip": "192.0.2.100",
+        "subnet": "192.0.2.96/27",
+        "vlan": "30",
+        "vrf": "OT",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "High",
+        "notes": "FactoryTalk directory service | Fictional asset.",
+        "hostname": "stl-ftdir",
+        "model": "Demo FactoryTalk",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "OT Operations",
+        "location": "Demo Steel Mill / OT Operations",
+        "owner": "Mill controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-014",
+        "gateway": "192.0.2.126",
+        "mac": "02:00:00:01:00:0e"
+      },
+      {
+        "name": "STL-QA",
+        "type": "Server",
+        "level": "4",
+        "zone": "Business",
+        "ip": "192.0.2.34",
+        "subnet": "192.0.2.32/27",
+        "vlan": "40",
+        "vrf": "BUS",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "Medium",
+        "notes": "Quality and order tracking | Fictional asset.",
+        "hostname": "stl-qa",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "Business",
+        "location": "Demo Steel Mill / Business",
+        "owner": "Mill controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-015",
+        "gateway": "192.0.2.62",
+        "mac": "02:00:00:01:00:0f"
+      },
+      {
+        "name": "STL-HMI2",
+        "type": "HMI",
+        "level": "2",
+        "zone": "Rolling Control",
+        "ip": "192.0.2.131",
+        "subnet": "192.0.2.128/27",
+        "vlan": "20",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "EtherNet/IP",
+        "criticality": "High",
+        "notes": "Finishing line operator station | Fictional asset.",
+        "hostname": "stl-hmi2",
+        "model": "Demo HMI",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "Rolling Control",
+        "location": "Demo Steel Mill / Rolling Control",
+        "owner": "Mill controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-016",
+        "gateway": "192.0.2.158",
+        "mac": "02:00:00:01:00:10"
+      },
+      {
+        "name": "STL-PLC2",
+        "type": "PLC",
+        "level": "1",
+        "zone": "Rolling Control",
+        "ip": "192.0.2.163",
+        "subnet": "192.0.2.160/27",
+        "vlan": "10",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "EtherNet/IP",
+        "criticality": "Critical",
+        "notes": "Finishing stand controller | Fictional asset.",
+        "hostname": "stl-plc2",
+        "model": "Demo PLC",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "Rolling Control",
+        "location": "Demo Steel Mill / Rolling Control",
+        "owner": "Mill controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "STL-DEMO-017",
+        "gateway": "192.0.2.190",
+        "mac": "02:00:00:01:00:11"
+      },
+      {
+        "name": "STL-DRIVE",
+        "type": "Drive",
+        "level": "1",
+        "zone": "Rolling Control",
+        "ip": "192.0.2.164",
+        "subnet": "192.0.2.160/27",
+        "vlan": "10",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "EtherNet/IP",
+        "criticality": "Critical",
+        "notes": "Networked finishing drive | Fictional asset.",
+        "hostname": "stl-drive",
+        "model": "Demo Drive",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "Rolling Control",
+        "location": "Demo Steel Mill / Rolling Control",
+        "owner": "Mill controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "STL-DEMO-018",
+        "gateway": "192.0.2.190",
+        "mac": "02:00:00:01:00:12"
+      },
+      {
+        "name": "STL-SIS",
+        "type": "SIS",
+        "level": "1",
+        "zone": "Safety Systems",
+        "ip": "192.0.2.193",
+        "subnet": "192.0.2.192/27",
+        "vlan": "110",
+        "vrf": "SAFETY",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Other",
+        "criticality": "Critical",
+        "notes": "Independent safety controller; no network flows recorded | Fictional asset.",
+        "hostname": "stl-sis",
+        "model": "Demo SIS",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "Safety Systems",
+        "location": "Demo Steel Mill / Safety Systems",
+        "owner": "Mill controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "STL-DEMO-019",
+        "gateway": "192.0.2.222",
+        "mac": "02:00:00:01:00:13"
+      },
+      {
+        "name": "STL-TEMP",
+        "type": "Sensor",
+        "level": "0",
+        "zone": "Physical Process",
+        "ip": "",
+        "subnet": "",
+        "vlan": "",
+        "vrf": "",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Field I/O",
+        "criticality": "High",
+        "notes": "Roll temperature sensor | Fictional asset.",
+        "hostname": "",
+        "model": "Demo Sensor",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Steel Mill",
+        "cell": "Physical Process",
+        "location": "Demo Steel Mill / Physical Process",
+        "owner": "Mill controls engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "STL-DEMO-020"
+      }
+    ],
+    "events": [
+      {
+        "timestamp": "2026-11-12T14:00:00+00:00",
+        "utc": "2026-11-12T14:00:00+00:00",
+        "original": "Port scan detected on the rolling control network.",
+        "source": "STL-ENG",
+        "destination": "STL-CTRL",
+        "protocol": "EtherNet/IP",
+        "action": "Review",
+        "message": "Port scan detected on the rolling control network.",
+        "format": "Fictional ids-alert"
+      },
+      {
+        "timestamp": "2026-11-12T14:07:00+00:00",
+        "utc": "2026-11-12T14:07:00+00:00",
+        "original": "Unauthorized online edit detected on the rolling PLC. PLC logic was modified.",
+        "source": "STL-ENG",
+        "destination": "STL-CTRL",
+        "protocol": "EtherNet/IP",
+        "action": "Review",
+        "message": "Unauthorized online edit detected on the rolling PLC. PLC logic was modified.",
+        "format": "Fictional controller-audit"
+      },
+      {
+        "timestamp": "2026-11-12T14:14:00+00:00",
+        "utc": "2026-11-12T14:14:00+00:00",
+        "original": "Mill speed setpoint was modified outside the change window.",
+        "source": "STL-HMI",
+        "destination": "STL-CTRL",
+        "protocol": "EtherNet/IP",
+        "action": "Review",
+        "message": "Mill speed setpoint was modified outside the change window.",
+        "format": "Fictional operator-journal"
+      },
+      {
+        "timestamp": "2026-11-12T14:21:00+00:00",
+        "utc": "2026-11-12T14:21:00+00:00",
+        "original": "RDP connection observed to engineering workstation.",
+        "source": "STL-JUMP",
+        "destination": "STL-ENG",
+        "protocol": "RDP",
+        "action": "Review",
+        "message": "RDP connection observed to engineering workstation.",
+        "format": "Fictional remote-access"
+      },
+      {
+        "timestamp": "2026-11-12T14:28:00+00:00",
+        "utc": "2026-11-12T14:28:00+00:00",
+        "original": "Changed operating mode reported for the finishing controller.",
+        "source": "STL-ENG",
+        "destination": "STL-PLC2",
+        "protocol": "EtherNet/IP",
+        "action": "Review",
+        "message": "Changed operating mode reported for the finishing controller.",
+        "format": "Fictional change-review"
+      },
+      {
+        "timestamp": "2026-11-12T14:35:00+00:00",
+        "utc": "2026-11-12T14:35:00+00:00",
+        "original": "Network sniffing reported in the workstation investigation.",
+        "source": "STL-SW",
+        "destination": "STL-HMI2",
+        "protocol": "EtherNet/IP",
+        "action": "Review",
+        "message": "Network sniffing reported in the workstation investigation.",
+        "format": "Fictional sensor-review"
+      }
+    ],
+    "hits": {
+      "T0846.001": {
+        "score": 7,
+        "evidence": [
+          "OT rule [observed]: Port scan detected on the rolling control network. (Text asserts observation; not independently verified)",
+          "Name match [mentioned]: Port scan detected on the rolling control network. (Reference/name alone is not observed behavior)"
+        ],
+        "signals": [
+          "OT rule",
+          "Name match"
+        ],
+        "status": "Confirmed",
+        "notes": "Fictional training record STL-IDS-ALERT-01.txt; simulated analyst confirmation only.",
+        "score_breakdown": {
+          "OT rule": 4,
+          "Name match": 3
+        },
+        "evidence_spans": [
+          {
+            "start": 0,
+            "end": 9,
+            "context_start": 0,
+            "text": "Port scan detected on the rolling control network.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-03"
+          },
+          {
+            "start": 0,
+            "end": 9,
+            "context_start": 0,
+            "text": "Port scan detected on the rolling control network.",
+            "kind": "Name match",
+            "category": "mentioned",
+            "reason": "Reference/name alone is not observed behavior",
+            "weight": 3,
+            "rule_id": ""
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-03"
+        ],
+        "validation": "Simulated analyst confirmed — demo only",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "7610fb48dbf487cc5b69885d7d22c59a0285b79e8bc9b3db43d9b46c1c971c1a",
+        "catalog_version": "20"
+      },
+      "T0843.002": {
+        "score": 7,
+        "evidence": [
+          "OT rule [observed]: Unauthorized online edit detected on the rolling PLC. (Text asserts observation; not independently verified)",
+          "Name match [mentioned]: Unauthorized online edit detected on the rolling PLC. (Reference/name alone is not observed behavior)"
+        ],
+        "signals": [
+          "OT rule",
+          "Name match"
+        ],
+        "status": "Confirmed",
+        "notes": "Fictional training record STL-CONTROLLER-AUDIT-02.txt; simulated analyst confirmation only.",
+        "score_breakdown": {
+          "OT rule": 4,
+          "Name match": 3
+        },
+        "evidence_spans": [
+          {
+            "start": 65,
+            "end": 76,
+            "context_start": 52,
+            "text": "Unauthorized online edit detected on the rolling PLC.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-06"
+          },
+          {
+            "start": 65,
+            "end": 76,
+            "context_start": 52,
+            "text": "Unauthorized online edit detected on the rolling PLC.",
+            "kind": "Name match",
+            "category": "mentioned",
+            "reason": "Reference/name alone is not observed behavior",
+            "weight": 3,
+            "rule_id": ""
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-06"
+        ],
+        "validation": "Simulated analyst confirmed — demo only",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "7610fb48dbf487cc5b69885d7d22c59a0285b79e8bc9b3db43d9b46c1c971c1a",
+        "catalog_version": "20"
+      },
+      "T0889": {
+        "score": 4,
+        "evidence": [
+          "OT rule [observed]: PLC logic was modified. (Text asserts observation; not independently verified)"
+        ],
+        "signals": [
+          "OT rule"
+        ],
+        "status": "Confirmed",
+        "notes": "Fictional training record STL-CONTROLLER-AUDIT-02.txt; simulated analyst confirmation only.",
+        "score_breakdown": {
+          "OT rule": 4
+        },
+        "evidence_spans": [
+          {
+            "start": 106,
+            "end": 128,
+            "context_start": 106,
+            "text": "PLC logic was modified.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-21"
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-21"
+        ],
+        "validation": "Simulated analyst confirmed — demo only",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "7610fb48dbf487cc5b69885d7d22c59a0285b79e8bc9b3db43d9b46c1c971c1a",
+        "catalog_version": "20"
+      },
+      "T0836": {
+        "score": 4,
+        "evidence": [
+          "OT rule [observed]: Mill speed setpoint was modified outside the change window. (Text asserts observation; not independently verified)"
+        ],
+        "signals": [
+          "OT rule"
+        ],
+        "status": "Confirmed",
+        "notes": "Fictional training record STL-OPERATOR-JOURNAL-03.txt; simulated analyst confirmation only.",
+        "score_breakdown": {
+          "OT rule": 4
+        },
+        "evidence_spans": [
+          {
+            "start": 142,
+            "end": 163,
+            "context_start": 131,
+            "text": "Mill speed setpoint was modified outside the change window.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-15"
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-15"
+        ],
+        "validation": "Simulated analyst confirmed — demo only",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "7610fb48dbf487cc5b69885d7d22c59a0285b79e8bc9b3db43d9b46c1c971c1a",
+        "catalog_version": "20"
+      },
+      "T0886": {
+        "score": 4,
+        "evidence": [
+          "OT rule [observed]: RDP connection observed to engineering workstation. (Text asserts observation; not independently verified)"
+        ],
+        "signals": [
+          "OT rule"
+        ],
+        "status": "Candidate",
+        "notes": "Fictional training record STL-REMOTE-ACCESS-04.txt; candidate; verify independently.",
+        "score_breakdown": {
+          "OT rule": 4
+        },
+        "evidence_spans": [
+          {
+            "start": 192,
+            "end": 242,
+            "context_start": 192,
+            "text": "RDP connection observed to engineering workstation.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-14"
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-14"
+        ],
+        "validation": "Unvalidated — analyst review required",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "7610fb48dbf487cc5b69885d7d22c59a0285b79e8bc9b3db43d9b46c1c971c1a",
+        "catalog_version": "20"
+      },
+      "T0858": {
+        "score": 4,
+        "evidence": [
+          "OT rule [observed]: Changed operating mode reported for the finishing controller. (Text asserts observation; not independently verified)"
+        ],
+        "signals": [
+          "OT rule"
+        ],
+        "status": "Candidate",
+        "notes": "Fictional training record STL-CHANGE-REVIEW-05.txt; candidate; verify independently.",
+        "score_breakdown": {
+          "OT rule": 4
+        },
+        "evidence_spans": [
+          {
+            "start": 245,
+            "end": 267,
+            "context_start": 245,
+            "text": "Changed operating mode reported for the finishing controller.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-10"
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-10"
+        ],
+        "validation": "Unvalidated — analyst review required",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "7610fb48dbf487cc5b69885d7d22c59a0285b79e8bc9b3db43d9b46c1c971c1a",
+        "catalog_version": "20"
+      },
+      "T0842": {
+        "score": 7,
+        "evidence": [
+          "OT rule [observed]: Network sniffing reported in the workstation investigation. (Text asserts observation; not independently verified)",
+          "Name match [mentioned]: Network sniffing reported in the workstation investigation. (Reference/name alone is not observed behavior)"
+        ],
+        "signals": [
+          "OT rule",
+          "Name match"
+        ],
+        "status": "Candidate",
+        "notes": "Fictional training record STL-SENSOR-REVIEW-06.txt; candidate; verify independently.",
+        "score_breakdown": {
+          "OT rule": 4,
+          "Name match": 3
+        },
+        "evidence_spans": [
+          {
+            "start": 308,
+            "end": 324,
+            "context_start": 308,
+            "text": "Network sniffing reported in the workstation investigation.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-12"
+          },
+          {
+            "start": 308,
+            "end": 324,
+            "context_start": 308,
+            "text": "Network sniffing reported in the workstation investigation.",
+            "kind": "Name match",
+            "category": "mentioned",
+            "reason": "Reference/name alone is not observed behavior",
+            "weight": 3,
+            "rule_id": ""
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-12"
+        ],
+        "validation": "Unvalidated — analyst review required",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "7610fb48dbf487cc5b69885d7d22c59a0285b79e8bc9b3db43d9b46c1c971c1a",
+        "catalog_version": "20"
+      }
+    },
+    "dataset": "Offline ATT&CK v20-series matrix snapshot • 2026-11-28 (titles and tactics only; exact patch not pinned)",
+    "version": "20",
+    "analyst": "Demo Steel Mill training analyst (fictional)"
+  }
+}

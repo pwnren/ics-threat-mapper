@@ -1,0 +1,6 @@
+IDS detected an unexpected port scan from a contractor workstation.
+An engineering workstation initiated an unauthorized Modbus write to a PLC.
+The investigation identified default credentials on an HMI.
+An online edit was recorded outside the approved change window.
+The operator reported the setpoint was modified.
+No evidence of loss of safety was found.

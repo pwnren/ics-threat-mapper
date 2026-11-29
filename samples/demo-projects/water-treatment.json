@@ -1,0 +1,1407 @@
+{
+  "format": "ics-threat-project-2",
+  "name": "Demo – Municipal Water Treatment",
+  "body": {
+    "flows": [
+      {
+        "source": "WTR-BUS",
+        "destination": "WTR-EXT",
+        "protocol": "HTTPS",
+        "status": "Observed allowed",
+        "evidence": "WTR-FLOW-01: Fictional HTTPS communications record"
+      },
+      {
+        "source": "WTR-BUS",
+        "destination": "WTR-JUMP",
+        "protocol": "RDP",
+        "status": "Observed allowed",
+        "evidence": "WTR-FLOW-02: Fictional RDP communications record"
+      },
+      {
+        "source": "WTR-JUMP",
+        "destination": "WTR-ENG",
+        "protocol": "RDP",
+        "status": "Observed allowed",
+        "evidence": "WTR-FLOW-03: Fictional RDP communications record"
+      },
+      {
+        "source": "WTR-ENG",
+        "destination": "WTR-CTRL",
+        "protocol": "Modbus TCP",
+        "status": "Observed allowed",
+        "evidence": "WTR-FLOW-04: Fictional Modbus TCP communications record"
+      },
+      {
+        "source": "WTR-HMI",
+        "destination": "WTR-CTRL",
+        "protocol": "Modbus TCP",
+        "status": "Observed allowed",
+        "evidence": "WTR-FLOW-05: Fictional Modbus TCP communications record"
+      },
+      {
+        "source": "WTR-CTRL",
+        "destination": "WTR-IO",
+        "protocol": "Modbus TCP",
+        "status": "Observed allowed",
+        "evidence": "WTR-FLOW-06: Fictional Modbus TCP communications record"
+      },
+      {
+        "source": "WTR-HMI",
+        "destination": "WTR-HIST",
+        "protocol": "OPC UA",
+        "status": "Observed allowed",
+        "evidence": "WTR-FLOW-07: Fictional OPC UA communications record"
+      },
+      {
+        "source": "WTR-CTRL",
+        "destination": "WTR-SENSOR",
+        "protocol": "Field I/O",
+        "status": "Planned",
+        "evidence": "WTR-FLOW-08: Fictional Field I/O communications record"
+      },
+      {
+        "source": "WTR-IO",
+        "destination": "WTR-ACT",
+        "protocol": "Field I/O",
+        "status": "Planned",
+        "evidence": "WTR-FLOW-09: Fictional Field I/O communications record"
+      },
+      {
+        "source": "WTR-SW",
+        "destination": "WTR-FW",
+        "protocol": "SSH",
+        "status": "Planned",
+        "evidence": "WTR-FLOW-10: Fictional SSH communications record"
+      },
+      {
+        "source": "WTR-CTRL",
+        "destination": "WTR-BUS",
+        "protocol": "HTTPS",
+        "status": "Observed allowed",
+        "evidence": "WTR-BOUNDARY-01: Fictional recorded boundary exception"
+      },
+      {
+        "source": "WTR-EXT",
+        "destination": "WTR-CTRL",
+        "protocol": "Modbus TCP",
+        "status": "Observed blocked",
+        "evidence": "WTR-BOUNDARY-02: Fictional blocked traffic"
+      },
+      {
+        "source": "WTR-SCADA",
+        "destination": "WTR-PUMP",
+        "protocol": "Modbus TCP",
+        "status": "Observed allowed",
+        "evidence": "WTR-FLOW-13: Pump station polling records (fictional)"
+      },
+      {
+        "source": "WTR-PUMP",
+        "destination": "WTR-TANK",
+        "protocol": "Field I/O",
+        "status": "Planned",
+        "evidence": "WTR-FLOW-14: Instrument schedule (fictional)"
+      },
+      {
+        "source": "WTR-CTRL",
+        "destination": "WTR-DOSE",
+        "protocol": "Field I/O",
+        "status": "Planned",
+        "evidence": "WTR-FLOW-15: Dosing valve loop drawing (fictional)"
+      },
+      {
+        "source": "WTR-LAB",
+        "destination": "WTR-HIST",
+        "protocol": "OPC UA",
+        "status": "Observed allowed",
+        "evidence": "WTR-FLOW-16: Quality historian subscription (fictional)"
+      },
+      {
+        "source": "WTR-SCADA",
+        "destination": "WTR-CTRL",
+        "protocol": "Modbus TCP",
+        "status": "Observed allowed",
+        "evidence": "WTR-FLOW-17: Treatment polling records (fictional)"
+      }
+    ],
+    "evidence": [
+      {
+        "source": "WTR-DOSING-ALERT-01.txt",
+        "timestamp": "2026-11-18T09:00:00+00:00",
+        "sha256": "1fc5e6f4db908524985c22983aa7b3393705d2b1a5c2dbe3e9c97bab28725d10",
+        "text": "Unauthorized Modbus write detected on the dosing controller; function code 6 recorded."
+      },
+      {
+        "source": "WTR-TELEMETRY-REVIEW-02.txt",
+        "timestamp": "2026-11-18T09:07:00+00:00",
+        "sha256": "e7ebce864c519909e320c7ebdf1b8eec4d514dd70d2937aa3eb031164703de8a",
+        "text": "Spoofed telemetry detected on the treatment HMI."
+      },
+      {
+        "source": "WTR-ALARM-JOURNAL-03.txt",
+        "timestamp": "2026-11-18T09:14:00+00:00",
+        "sha256": "c756d15c8b3e212b6d3893732fdd41e6e9e9cee7d32f68be9cd2578c83710271",
+        "text": "Alarms were suppressed during a reported event. Operator lost process visibility during the event."
+      },
+      {
+        "source": "WTR-PUMP-MONITOR-04.txt",
+        "timestamp": "2026-11-18T09:21:00+00:00",
+        "sha256": "e2d2a939a9c619381da5e40bf6c594931e10d1fdba4280a8df3133b9e0d6f0c0",
+        "text": "Multicast discovery detected on the pump station segment."
+      },
+      {
+        "source": "WTR-NETWORK-REVIEW-05.txt",
+        "timestamp": "2026-11-18T09:28:00+00:00",
+        "sha256": "fab606ccf2e5f0e012aad61744e43fd8bf77c25c48c65874ad94aa0661f19930",
+        "text": "ARP poisoning reported in a network investigation."
+      }
+    ],
+    "coverage": [
+      {
+        "technique": "T1692.001",
+        "level": "1",
+        "status": "Validated",
+        "implementation": "Tested",
+        "telemetry": "Fictional dosing record",
+        "test": "WTR-DEMO-TEST-01 (simulated)",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T1692.002",
+        "level": "2",
+        "status": "Gap",
+        "implementation": "Planned",
+        "telemetry": "Fictional telemetry record",
+        "test": "",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0878",
+        "level": "2",
+        "status": "Validated",
+        "implementation": "Tested",
+        "telemetry": "Fictional alarm record",
+        "test": "WTR-DEMO-TEST-03 (simulated)",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0829",
+        "level": "2",
+        "status": "Gap",
+        "implementation": "Planned",
+        "telemetry": "Fictional alarm record",
+        "test": "",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0846.003",
+        "level": "1",
+        "status": "Validated",
+        "implementation": "Tested",
+        "telemetry": "Fictional pump record",
+        "test": "WTR-DEMO-TEST-05 (simulated)",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0830",
+        "level": "2",
+        "status": "Gap",
+        "implementation": "Planned",
+        "telemetry": "Fictional network record",
+        "test": "",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Review dosing change and process-safety records",
+        "finding": "Unexpected dosing-controller communication",
+        "owner": "Water operations",
+        "due": "2026-12-05",
+        "status": "Open",
+        "notes": "Fictional training task; no production change authorized."
+      },
+      {
+        "title": "Validate treatment boundary egress",
+        "finding": "Unexpected control-to-enterprise egress",
+        "owner": "Demo network team",
+        "due": "2026-12-08",
+        "status": "In progress",
+        "notes": "Fictional training task; no production change authorized."
+      },
+      {
+        "title": "Document telemetry monitoring exercise",
+        "finding": "Command and telemetry monitoring",
+        "owner": "Demo security team",
+        "due": "2026-12-11",
+        "status": "Complete",
+        "notes": "Fictional training task; simulated completion only."
+      },
+      {
+        "title": "Reconcile alarm and clearwell visibility records",
+        "finding": "Clearwell visibility review",
+        "owner": "Treatment supervisor",
+        "due": "2026-12-14",
+        "status": "Open",
+        "notes": "Fictional training task; no production change authorized."
+      },
+      {
+        "title": "Review pump station discovery with operations",
+        "finding": "Pump station discovery anomaly",
+        "owner": "Water network team",
+        "due": "2026-12-17",
+        "status": "Complete",
+        "notes": "Fictional training task; simulated completion only."
+      }
+    ],
+    "asset_techniques": [
+      {
+        "asset": "WTR-CTRL",
+        "domain": "ICS",
+        "technique": "T1692.001",
+        "status": "Confirmed",
+        "evidence": "WTR-DOSING-ALERT-01.txt (fictional)"
+      },
+      {
+        "asset": "WTR-HMI",
+        "domain": "ICS",
+        "technique": "T1692.002",
+        "status": "Confirmed",
+        "evidence": "WTR-TELEMETRY-REVIEW-02.txt (fictional)"
+      },
+      {
+        "asset": "WTR-SCADA",
+        "domain": "ICS",
+        "technique": "T0878",
+        "status": "Confirmed",
+        "evidence": "WTR-ALARM-JOURNAL-03.txt (fictional)"
+      },
+      {
+        "asset": "WTR-SCADA",
+        "domain": "ICS",
+        "technique": "T0829",
+        "status": "Candidate",
+        "evidence": "WTR-ALARM-JOURNAL-03.txt (fictional)"
+      },
+      {
+        "asset": "WTR-PUMP",
+        "domain": "ICS",
+        "technique": "T0846.003",
+        "status": "Candidate",
+        "evidence": "WTR-PUMP-MONITOR-04.txt (fictional)"
+      },
+      {
+        "asset": "WTR-SCADA",
+        "domain": "ICS",
+        "technique": "T0830",
+        "status": "Candidate",
+        "evidence": "WTR-NETWORK-REVIEW-05.txt (fictional)"
+      }
+    ],
+    "findings": [
+      {
+        "title": "Unexpected dosing-controller communication",
+        "detail": "Synthetic write alert and telemetry mismatch require an independent process-safety and change-record review.",
+        "reference": "WTR-DOSING-ALERT-01.txt",
+        "priority": "High",
+        "owner": "Water operations"
+      },
+      {
+        "title": "Unexpected control-to-enterprise egress",
+        "detail": "Fictional recorded flow contradicts the declared zone policy; validate enforcement and actual reachability.",
+        "reference": "WTR-BOUNDARY-01",
+        "priority": "High",
+        "owner": "Demo network team"
+      },
+      {
+        "title": "Command and telemetry monitoring",
+        "detail": "Detection coverage is incomplete in the synthetic assessment.",
+        "reference": "Coverage records",
+        "priority": "Medium",
+        "owner": "Demo security team"
+      },
+      {
+        "title": "Clearwell visibility review",
+        "detail": "Review the fictional alarm suppression and loss-of-view reports with operations.",
+        "reference": "WTR-ALARM-JOURNAL-03.txt",
+        "priority": "Critical",
+        "owner": "Treatment supervisor"
+      },
+      {
+        "title": "Pump station discovery anomaly",
+        "detail": "Confirm the recorded discovery event is not expected network traffic.",
+        "reference": "WTR-PUMP-MONITOR-04.txt",
+        "priority": "Medium",
+        "owner": "Water network team"
+      }
+    ],
+    "zones": [
+      {
+        "name": "External",
+        "site": "Demo Water Facility",
+        "slt": "1",
+        "sla": "1",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "Business",
+        "site": "Demo Water Facility",
+        "slt": "2",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "DMZ",
+        "site": "Demo Water Facility",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "OT Operations",
+        "site": "Demo Water Facility",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "Treatment Control",
+        "site": "Demo Water Facility",
+        "slt": "3",
+        "sla": "1",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "Physical Process",
+        "site": "Demo Water Facility",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "Pump Station",
+        "site": "Demo Water Facility",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Fictional zone workshop record",
+        "notes": "Illustrative assessment, not certification."
+      }
+    ],
+    "rules": [
+      {
+        "phrase": "dosing controller write alert",
+        "technique": "T1692.001",
+        "notes": "Illustrative sector-specific literal rule; suppressed until reviewed.",
+        "required": "controller",
+        "optional": "alert",
+        "exclude": "approved maintenance",
+        "protocol": "Modbus TCP",
+        "proximity": "100",
+        "suppressed": "Yes"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "cve": "DEMO-ONLY (not a CVE)",
+        "asset": "WTR-CTRL",
+        "severity": "Unknown",
+        "kev": "Unknown",
+        "status": "Review",
+        "notes": "Placeholder for firmware advisory review; no real CVE, KEV status, or affected product claimed.",
+        "epss": "",
+        "percentile": "",
+        "intel_date": "",
+        "intel_summary": "Unvalidated fictional placeholder."
+      },
+      {
+        "cve": "DEMO-ONLY (not a CVE)",
+        "asset": "WTR-PUMP",
+        "severity": "Unknown",
+        "kev": "Unknown",
+        "status": "Review",
+        "notes": "Fictional firmware advisory review placeholder; no real CVE or affected equipment asserted.",
+        "epss": "",
+        "percentile": "",
+        "intel_date": "",
+        "intel_summary": "Unvalidated fictional placeholder."
+      }
+    ],
+    "controls": [
+      {
+        "title": "Review industrial zone policy",
+        "framework": "IEC 62443",
+        "reference": "Original prompt; reference only",
+        "asset": "Treatment Control",
+        "status": "Partial",
+        "evidence": "Fictional assessment record."
+      },
+      {
+        "title": "Review approved controller backups",
+        "framework": "NIST SP 800-82",
+        "reference": "Original prompt; reference only",
+        "asset": "WTR-CTRL",
+        "status": "Implemented",
+        "evidence": "Fictional assessment record."
+      },
+      {
+        "title": "Validate anomaly monitoring",
+        "framework": "D3FEND for OT",
+        "reference": "Analyst-authored prompt; no official mapping asserted",
+        "asset": "WTR-HMI",
+        "status": "Gap",
+        "evidence": "Fictional assessment record."
+      },
+      {
+        "title": "Review independent level measurements",
+        "framework": "Internal",
+        "reference": "Original analyst-authored prompt; reference only",
+        "asset": "WTR-TANK",
+        "status": "Partial",
+        "evidence": "Fictional instrument reconciliation (fictional)."
+      },
+      {
+        "title": "Verify pump station boundary policy",
+        "framework": "IEC 62443",
+        "reference": "Original analyst-authored prompt; reference only",
+        "asset": "WTR-PUMP",
+        "status": "Gap",
+        "evidence": "Pump station zone assessment (fictional)."
+      }
+    ],
+    "policies": [
+      {
+        "source": "Business",
+        "destination": "External",
+        "protocol": "HTTPS",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "2",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Business",
+        "destination": "DMZ",
+        "protocol": "RDP",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "DMZ",
+        "destination": "Treatment Control",
+        "protocol": "RDP",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Treatment Control",
+        "destination": "OT Operations",
+        "protocol": "OPC UA",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Treatment Control",
+        "destination": "Physical Process",
+        "protocol": "Field I/O",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "OT Operations",
+        "destination": "DMZ",
+        "protocol": "SSH",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "External",
+        "destination": "Treatment Control",
+        "protocol": "Any",
+        "decision": "Deny",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Business",
+        "destination": "Treatment Control",
+        "protocol": "Any",
+        "decision": "Deny",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Treatment Control",
+        "destination": "Business",
+        "protocol": "Any",
+        "decision": "Deny",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Treatment Control",
+        "destination": "Pump Station",
+        "protocol": "Modbus TCP",
+        "decision": "Allow",
+        "notes": "Fictional approved polling",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop"
+      },
+      {
+        "source": "Pump Station",
+        "destination": "Physical Process",
+        "protocol": "Field I/O",
+        "decision": "Allow",
+        "notes": "Illustrative process dependency",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop"
+      }
+    ],
+    "intel_links": [
+      {
+        "domain": "ics",
+        "reference": "T1692.001",
+        "name": "Unauthorized Message: Command Message",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T1692/001/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T1692.002",
+        "name": "Unauthorized Message: Reporting Message",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T1692/002/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0878",
+        "name": "Alarm Suppression",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0878/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0829",
+        "name": "Loss of View",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0829/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0846.003",
+        "name": "Remote System Discovery: Multicast Discovery",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0846/003/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0830",
+        "name": "Adversary-in-the-Middle",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0830/",
+        "notes": "Reference for fictional assessment."
+      }
+    ],
+    "assets": [
+      {
+        "name": "WTR-EXT",
+        "type": "Server",
+        "level": "5",
+        "zone": "External",
+        "ip": "198.51.100.1",
+        "subnet": "198.51.100.0/27",
+        "vlan": "50",
+        "vrf": "BUS",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "Medium",
+        "notes": "External business service | Synthetic asset; no live data.",
+        "hostname": "wtr-ext",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "",
+        "location": "Demo Water Facility / External",
+        "owner": "Demo network team",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "WTR-DEMO-001",
+        "gateway": "198.51.100.30",
+        "mac": "02:00:00:02:00:01"
+      },
+      {
+        "name": "WTR-BUS",
+        "type": "Server",
+        "level": "4",
+        "zone": "Business",
+        "ip": "198.51.100.33",
+        "subnet": "198.51.100.32/27",
+        "vlan": "40",
+        "vrf": "BUS",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "Medium",
+        "notes": "Business email / ERP | Synthetic asset; no live data.",
+        "hostname": "wtr-bus",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "",
+        "location": "Demo Water Facility / Business",
+        "owner": "Demo network team",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "WTR-DEMO-002",
+        "gateway": "198.51.100.62",
+        "mac": "02:00:00:02:00:02"
+      },
+      {
+        "name": "WTR-FW",
+        "type": "Firewall",
+        "level": "3.5",
+        "zone": "DMZ",
+        "ip": "198.51.100.65",
+        "subnet": "198.51.100.64/27",
+        "vlan": "35",
+        "vrf": "IDMZ",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "High",
+        "notes": "Industrial firewall management | Synthetic asset; no live data.",
+        "hostname": "wtr-fw",
+        "model": "Demo Firewall",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "",
+        "location": "Demo Water Facility / DMZ",
+        "owner": "Demo network team",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "WTR-DEMO-003",
+        "gateway": "198.51.100.94",
+        "mac": "02:00:00:02:00:03"
+      },
+      {
+        "name": "WTR-JUMP",
+        "type": "Server",
+        "level": "3.5",
+        "zone": "DMZ",
+        "ip": "198.51.100.66",
+        "subnet": "198.51.100.64/27",
+        "vlan": "35",
+        "vrf": "IDMZ",
+        "vendor": "Fictional demo equipment",
+        "protocol": "RDP",
+        "criticality": "High",
+        "notes": "Approved jump server | Synthetic asset; no live data.",
+        "hostname": "wtr-jump",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "",
+        "location": "Demo Water Facility / DMZ",
+        "owner": "Demo network team",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "WTR-DEMO-004",
+        "gateway": "198.51.100.94",
+        "mac": "02:00:00:02:00:04"
+      },
+      {
+        "name": "WTR-HIST",
+        "type": "Historian",
+        "level": "3",
+        "zone": "OT Operations",
+        "ip": "198.51.100.97",
+        "subnet": "198.51.100.96/27",
+        "vlan": "30",
+        "vrf": "OT",
+        "vendor": "Fictional demo equipment",
+        "protocol": "OPC UA",
+        "criticality": "High",
+        "notes": "Water process historian | Synthetic asset; no live data.",
+        "hostname": "wtr-hist",
+        "model": "Demo Historian",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "",
+        "location": "Demo Water Facility / OT Operations",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "WTR-DEMO-005",
+        "gateway": "198.51.100.126",
+        "mac": "02:00:00:02:00:05"
+      },
+      {
+        "name": "WTR-SW",
+        "type": "Switch",
+        "level": "3",
+        "zone": "OT Operations",
+        "ip": "198.51.100.98",
+        "subnet": "198.51.100.96/27",
+        "vlan": "30",
+        "vrf": "OT",
+        "vendor": "Fictional demo equipment",
+        "protocol": "SSH",
+        "criticality": "High",
+        "notes": "OT distribution switch | Synthetic asset; no live data.",
+        "hostname": "wtr-sw",
+        "model": "Demo Switch",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "",
+        "location": "Demo Water Facility / OT Operations",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "WTR-DEMO-006",
+        "gateway": "198.51.100.126",
+        "mac": "02:00:00:02:00:06"
+      },
+      {
+        "name": "WTR-HMI",
+        "type": "HMI",
+        "level": "2",
+        "zone": "Treatment Control",
+        "ip": "198.51.100.129",
+        "subnet": "198.51.100.128/27",
+        "vlan": "20",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Modbus TCP",
+        "criticality": "High",
+        "notes": "Treatment HMI | Synthetic asset; no live data.",
+        "hostname": "wtr-hmi",
+        "model": "Demo HMI",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "Treatment Train A",
+        "location": "Demo Water Facility / Treatment Control",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "WTR-DEMO-007",
+        "gateway": "198.51.100.158",
+        "mac": "02:00:00:02:00:07"
+      },
+      {
+        "name": "WTR-ENG",
+        "type": "Engineering workstation",
+        "level": "2",
+        "zone": "Treatment Control",
+        "ip": "198.51.100.130",
+        "subnet": "198.51.100.128/27",
+        "vlan": "20",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Modbus TCP, RDP",
+        "criticality": "High",
+        "notes": "Treatment engineering | Synthetic asset; no live data.",
+        "hostname": "wtr-eng",
+        "model": "Demo Engineering workstation",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "Treatment Train A",
+        "location": "Demo Water Facility / Treatment Control",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "WTR-DEMO-008",
+        "gateway": "198.51.100.158",
+        "mac": "02:00:00:02:00:08"
+      },
+      {
+        "name": "WTR-CTRL",
+        "type": "PLC",
+        "level": "1",
+        "zone": "Treatment Control",
+        "ip": "198.51.100.161",
+        "subnet": "198.51.100.160/27",
+        "vlan": "10",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Modbus TCP",
+        "criticality": "Critical",
+        "notes": "Dosing PLC | Synthetic asset; no live data.",
+        "hostname": "wtr-ctrl",
+        "model": "Demo PLC",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "Treatment Train A",
+        "location": "Demo Water Facility / Treatment Control",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "WTR-DEMO-009",
+        "gateway": "198.51.100.190",
+        "mac": "02:00:00:02:00:09"
+      },
+      {
+        "name": "WTR-IO",
+        "type": "Remote I/O",
+        "level": "1",
+        "zone": "Treatment Control",
+        "ip": "198.51.100.162",
+        "subnet": "198.51.100.160/27",
+        "vlan": "10",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Modbus TCP",
+        "criticality": "High",
+        "notes": "Remote I/O rack | Synthetic asset; no live data.",
+        "hostname": "wtr-io",
+        "model": "Demo Remote I/O",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "Treatment Train A",
+        "location": "Demo Water Facility / Treatment Control",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "WTR-DEMO-010",
+        "gateway": "198.51.100.190",
+        "mac": "02:00:00:02:00:0a"
+      },
+      {
+        "name": "WTR-SENSOR",
+        "type": "Sensor",
+        "level": "0",
+        "zone": "Physical Process",
+        "ip": "",
+        "subnet": "",
+        "vlan": "",
+        "vrf": "",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Field I/O",
+        "criticality": "Critical",
+        "notes": "Tank level sensor | Synthetic asset; no live data.",
+        "hostname": "",
+        "model": "Demo Sensor",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "Treatment Train A",
+        "location": "Demo Water Facility / Physical Process",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "WTR-DEMO-011"
+      },
+      {
+        "name": "WTR-ACT",
+        "type": "Drive",
+        "level": "0",
+        "zone": "Physical Process",
+        "ip": "",
+        "subnet": "",
+        "vlan": "",
+        "vrf": "",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Field I/O",
+        "criticality": "Critical",
+        "notes": "Dosing pump drive | Synthetic asset; no live data.",
+        "hostname": "",
+        "model": "Demo Drive",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "Treatment Train A",
+        "location": "Demo Water Facility / Physical Process",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "WTR-DEMO-012"
+      },
+      {
+        "name": "WTR-PUMP",
+        "type": "PLC",
+        "level": "1",
+        "zone": "Pump Station",
+        "ip": "198.51.100.193",
+        "subnet": "198.51.100.192/27",
+        "vlan": "115",
+        "vrf": "PUMP",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Modbus TCP",
+        "criticality": "Critical",
+        "notes": "Intake pump controller | Fictional asset.",
+        "hostname": "wtr-pump",
+        "model": "Demo PLC",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "Pump Station",
+        "location": "Demo Water Facility / Pump Station",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "WTR-DEMO-013",
+        "gateway": "198.51.100.222",
+        "mac": "02:00:00:02:00:0d"
+      },
+      {
+        "name": "WTR-TANK",
+        "type": "Sensor",
+        "level": "0",
+        "zone": "Physical Process",
+        "ip": "",
+        "subnet": "",
+        "vlan": "",
+        "vrf": "",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Field I/O",
+        "criticality": "Critical",
+        "notes": "Clearwell level transmitter | Fictional asset.",
+        "hostname": "",
+        "model": "Demo Sensor",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "Physical Process",
+        "location": "Demo Water Facility / Physical Process",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "WTR-DEMO-014"
+      },
+      {
+        "name": "WTR-LAB",
+        "type": "Server",
+        "level": "3",
+        "zone": "OT Operations",
+        "ip": "198.51.100.99",
+        "subnet": "198.51.100.96/27",
+        "vlan": "30",
+        "vrf": "OT",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "Medium",
+        "notes": "Water quality laboratory reporting server | Fictional asset.",
+        "hostname": "wtr-lab",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "OT Operations",
+        "location": "Demo Water Facility / OT Operations",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "WTR-DEMO-015",
+        "gateway": "198.51.100.126",
+        "mac": "02:00:00:02:00:0f"
+      },
+      {
+        "name": "WTR-SCADA",
+        "type": "SCADA",
+        "level": "2",
+        "zone": "Treatment Control",
+        "ip": "198.51.100.131",
+        "subnet": "198.51.100.128/27",
+        "vlan": "20",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Modbus TCP",
+        "criticality": "Critical",
+        "notes": "Central treatment SCADA | Fictional asset.",
+        "hostname": "wtr-scada",
+        "model": "Demo SCADA",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "Treatment Control",
+        "location": "Demo Water Facility / Treatment Control",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "WTR-DEMO-016",
+        "gateway": "198.51.100.158",
+        "mac": "02:00:00:02:00:10"
+      },
+      {
+        "name": "WTR-DOSE",
+        "type": "Actuator",
+        "level": "0",
+        "zone": "Physical Process",
+        "ip": "",
+        "subnet": "",
+        "vlan": "",
+        "vrf": "",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Field I/O",
+        "criticality": "Critical",
+        "notes": "Dosing valve feedback | Fictional asset.",
+        "hostname": "",
+        "model": "Demo Actuator",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Water Facility",
+        "cell": "Physical Process",
+        "location": "Demo Water Facility / Physical Process",
+        "owner": "Water operations",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "WTR-DEMO-017"
+      }
+    ],
+    "events": [
+      {
+        "timestamp": "2026-11-18T09:00:00+00:00",
+        "utc": "2026-11-18T09:00:00+00:00",
+        "original": "Unauthorized Modbus write detected on the dosing controller; function code 6 recorded.",
+        "source": "WTR-ENG",
+        "destination": "WTR-CTRL",
+        "protocol": "Modbus TCP",
+        "action": "Review",
+        "message": "Unauthorized Modbus write detected on the dosing controller; function code 6 recorded.",
+        "format": "Fictional dosing-alert"
+      },
+      {
+        "timestamp": "2026-11-18T09:07:00+00:00",
+        "utc": "2026-11-18T09:07:00+00:00",
+        "original": "Spoofed telemetry detected on the treatment HMI.",
+        "source": "WTR-CTRL",
+        "destination": "WTR-HMI",
+        "protocol": "Modbus TCP",
+        "action": "Review",
+        "message": "Spoofed telemetry detected on the treatment HMI.",
+        "format": "Fictional telemetry-review"
+      },
+      {
+        "timestamp": "2026-11-18T09:14:00+00:00",
+        "utc": "2026-11-18T09:14:00+00:00",
+        "original": "Alarms were suppressed during a reported event. Operator lost process visibility during the event.",
+        "source": "WTR-HMI",
+        "destination": "WTR-SCADA",
+        "protocol": "Modbus TCP",
+        "action": "Review",
+        "message": "Alarms were suppressed during a reported event. Operator lost process visibility during the event.",
+        "format": "Fictional alarm-journal"
+      },
+      {
+        "timestamp": "2026-11-18T09:21:00+00:00",
+        "utc": "2026-11-18T09:21:00+00:00",
+        "original": "Multicast discovery detected on the pump station segment.",
+        "source": "WTR-SCADA",
+        "destination": "WTR-PUMP",
+        "protocol": "Modbus TCP",
+        "action": "Review",
+        "message": "Multicast discovery detected on the pump station segment.",
+        "format": "Fictional pump-monitor"
+      },
+      {
+        "timestamp": "2026-11-18T09:28:00+00:00",
+        "utc": "2026-11-18T09:28:00+00:00",
+        "original": "ARP poisoning reported in a network investigation.",
+        "source": "WTR-SW",
+        "destination": "WTR-SCADA",
+        "protocol": "Ethernet",
+        "action": "Review",
+        "message": "ARP poisoning reported in a network investigation.",
+        "format": "Fictional network-review"
+      }
+    ],
+    "hits": {
+      "T1692.001": {
+        "score": 4,
+        "evidence": [
+          "OT rule [observed]: Unauthorized Modbus write detected on the dosing controller; function code 6 recorded. (Text asserts observation; not independently verified)"
+        ],
+        "signals": [
+          "OT rule"
+        ],
+        "status": "Confirmed",
+        "notes": "Fictional training record WTR-DOSING-ALERT-01.txt; simulated analyst confirmation only.",
+        "score_breakdown": {
+          "OT rule": 4
+        },
+        "evidence_spans": [
+          {
+            "start": 0,
+            "end": 25,
+            "context_start": 0,
+            "text": "Unauthorized Modbus write detected on the dosing controller; function code 6 recorded.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-01"
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-01"
+        ],
+        "validation": "Simulated analyst confirmed — demo only",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "a4d7d83d491924b967c3549908dba049f8078f619f05864c0447b9377e1b8599",
+        "catalog_version": "20"
+      },
+      "T1692.002": {
+        "score": 4,
+        "evidence": [
+          "OT rule [observed]: Spoofed telemetry detected on the treatment HMI. (Text asserts observation; not independently verified)"
+        ],
+        "signals": [
+          "OT rule"
+        ],
+        "status": "Confirmed",
+        "notes": "Fictional training record WTR-TELEMETRY-REVIEW-02.txt; simulated analyst confirmation only.",
+        "score_breakdown": {
+          "OT rule": 4
+        },
+        "evidence_spans": [
+          {
+            "start": 88,
+            "end": 105,
+            "context_start": 88,
+            "text": "Spoofed telemetry detected on the treatment HMI.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-02"
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-02"
+        ],
+        "validation": "Simulated analyst confirmed — demo only",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "a4d7d83d491924b967c3549908dba049f8078f619f05864c0447b9377e1b8599",
+        "catalog_version": "20"
+      },
+      "T0878": {
+        "score": 4,
+        "evidence": [
+          "OT rule [observed]: Alarms were suppressed during a reported event. (Text asserts observation; not independently verified)"
+        ],
+        "signals": [
+          "OT rule"
+        ],
+        "status": "Confirmed",
+        "notes": "Fictional training record WTR-ALARM-JOURNAL-03.txt; simulated analyst confirmation only.",
+        "score_breakdown": {
+          "OT rule": 4
+        },
+        "evidence_spans": [
+          {
+            "start": 138,
+            "end": 160,
+            "context_start": 138,
+            "text": "Alarms were suppressed during a reported event.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-17"
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-17"
+        ],
+        "validation": "Simulated analyst confirmed — demo only",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "a4d7d83d491924b967c3549908dba049f8078f619f05864c0447b9377e1b8599",
+        "catalog_version": "20"
+      },
+      "T0829": {
+        "score": 4,
+        "evidence": [
+          "OT rule [inferred]: Operator lost process visibility during the event. (Behavioral phrase without observation context)"
+        ],
+        "signals": [
+          "OT rule"
+        ],
+        "status": "Candidate",
+        "notes": "Fictional training record WTR-ALARM-JOURNAL-03.txt; candidate; verify independently.",
+        "score_breakdown": {
+          "OT rule": 4
+        },
+        "evidence_spans": [
+          {
+            "start": 186,
+            "end": 218,
+            "context_start": 186,
+            "text": "Operator lost process visibility during the event.",
+            "kind": "OT rule",
+            "category": "inferred",
+            "reason": "Behavioral phrase without observation context",
+            "weight": 4,
+            "rule_id": "builtin-22"
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "inferred",
+        "rule_ids": [
+          "builtin-22"
+        ],
+        "validation": "Unvalidated — analyst review required",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "a4d7d83d491924b967c3549908dba049f8078f619f05864c0447b9377e1b8599",
+        "catalog_version": "20"
+      },
+      "T0846.003": {
+        "score": 7,
+        "evidence": [
+          "OT rule [observed]: Multicast discovery detected on the pump station segment. (Text asserts observation; not independently verified)",
+          "Name match [mentioned]: Multicast discovery detected on the pump station segment. (Reference/name alone is not observed behavior)"
+        ],
+        "signals": [
+          "OT rule",
+          "Name match"
+        ],
+        "status": "Candidate",
+        "notes": "Fictional training record WTR-PUMP-MONITOR-04.txt; candidate; verify independently.",
+        "score_breakdown": {
+          "OT rule": 4,
+          "Name match": 3
+        },
+        "evidence_spans": [
+          {
+            "start": 238,
+            "end": 257,
+            "context_start": 238,
+            "text": "Multicast discovery detected on the pump station segment.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-20"
+          },
+          {
+            "start": 238,
+            "end": 257,
+            "context_start": 238,
+            "text": "Multicast discovery detected on the pump station segment.",
+            "kind": "Name match",
+            "category": "mentioned",
+            "reason": "Reference/name alone is not observed behavior",
+            "weight": 3,
+            "rule_id": ""
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-20"
+        ],
+        "validation": "Unvalidated — analyst review required",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "a4d7d83d491924b967c3549908dba049f8078f619f05864c0447b9377e1b8599",
+        "catalog_version": "20"
+      },
+      "T0830": {
+        "score": 4,
+        "evidence": [
+          "OT rule [observed]: ARP poisoning reported in a network investigation. (Text asserts observation; not independently verified)"
+        ],
+        "signals": [
+          "OT rule"
+        ],
+        "status": "Candidate",
+        "notes": "Fictional training record WTR-NETWORK-REVIEW-05.txt; candidate; verify independently.",
+        "score_breakdown": {
+          "OT rule": 4
+        },
+        "evidence_spans": [
+          {
+            "start": 297,
+            "end": 310,
+            "context_start": 297,
+            "text": "ARP poisoning reported in a network investigation.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-18"
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-18"
+        ],
+        "validation": "Unvalidated — analyst review required",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "a4d7d83d491924b967c3549908dba049f8078f619f05864c0447b9377e1b8599",
+        "catalog_version": "20"
+      }
+    },
+    "dataset": "Offline ATT&CK v20-series matrix snapshot • 2026-11-28 (titles and tactics only; exact patch not pinned)",
+    "version": "20",
+    "analyst": "Demo Water Facility training analyst (fictional)"
+  }
+}

@@ -1,0 +1,1203 @@
+{
+  "format": "ics-threat-project-2",
+  "name": "Demo – Electric Utility Substation",
+  "body": {
+    "flows": [
+      {
+        "source": "ELE-BUS",
+        "destination": "ELE-EXT",
+        "protocol": "HTTPS",
+        "status": "Observed allowed",
+        "evidence": "ELE-FLOW-01: Fictional HTTPS communications record"
+      },
+      {
+        "source": "ELE-BUS",
+        "destination": "ELE-JUMP",
+        "protocol": "RDP",
+        "status": "Observed allowed",
+        "evidence": "ELE-FLOW-02: Fictional RDP communications record"
+      },
+      {
+        "source": "ELE-JUMP",
+        "destination": "ELE-ENG",
+        "protocol": "RDP",
+        "status": "Observed allowed",
+        "evidence": "ELE-FLOW-03: Fictional RDP communications record"
+      },
+      {
+        "source": "ELE-ENG",
+        "destination": "ELE-CTRL",
+        "protocol": "DNP3",
+        "status": "Observed allowed",
+        "evidence": "ELE-FLOW-04: Fictional DNP3 communications record"
+      },
+      {
+        "source": "ELE-HMI",
+        "destination": "ELE-CTRL",
+        "protocol": "DNP3",
+        "status": "Observed allowed",
+        "evidence": "ELE-FLOW-05: Fictional DNP3 communications record"
+      },
+      {
+        "source": "ELE-CTRL",
+        "destination": "ELE-IO",
+        "protocol": "DNP3",
+        "status": "Observed allowed",
+        "evidence": "ELE-FLOW-06: Fictional DNP3 communications record"
+      },
+      {
+        "source": "ELE-HMI",
+        "destination": "ELE-HIST",
+        "protocol": "OPC UA",
+        "status": "Observed allowed",
+        "evidence": "ELE-FLOW-07: Fictional OPC UA communications record"
+      },
+      {
+        "source": "ELE-CTRL",
+        "destination": "ELE-SENSOR",
+        "protocol": "Field I/O",
+        "status": "Planned",
+        "evidence": "ELE-FLOW-08: Fictional Field I/O communications record"
+      },
+      {
+        "source": "ELE-IO",
+        "destination": "ELE-ACT",
+        "protocol": "Field I/O",
+        "status": "Planned",
+        "evidence": "ELE-FLOW-09: Fictional Field I/O communications record"
+      },
+      {
+        "source": "ELE-SW",
+        "destination": "ELE-FW",
+        "protocol": "SSH",
+        "status": "Planned",
+        "evidence": "ELE-FLOW-10: Fictional SSH communications record"
+      },
+      {
+        "source": "ELE-BUS",
+        "destination": "ELE-CTRL",
+        "protocol": "DNP3",
+        "status": "Observed allowed",
+        "evidence": "ELE-BOUNDARY-01: Fictional recorded boundary exception"
+      },
+      {
+        "source": "ELE-EXT",
+        "destination": "ELE-CTRL",
+        "protocol": "DNP3",
+        "status": "Observed blocked",
+        "evidence": "ELE-BOUNDARY-02: Fictional blocked traffic"
+      },
+      {
+        "source": "ELE-CTRL",
+        "destination": "ELE-RELAY",
+        "protocol": "DNP3",
+        "status": "Observed allowed",
+        "evidence": "ELE-FLOW-13: Feeder telemetry record (fictional)"
+      },
+      {
+        "source": "ELE-RELAY",
+        "destination": "ELE-NTP",
+        "protocol": "NTP",
+        "status": "Observed allowed",
+        "evidence": "ELE-FLOW-14: Time synchronization inventory (fictional)"
+      }
+    ],
+    "evidence": [
+      {
+        "source": "ELE-DISCOVERY-01.txt",
+        "timestamp": "2026-11-25T19:00:00+00:00",
+        "sha256": "614e3c54864f25cbd841e0a1fbc72472d5452a6b4f4f166267127373d2ca6427",
+        "text": "Broadcast discovery detected on the substation control network."
+      },
+      {
+        "source": "ELE-ACCESS-REVIEW-02.txt",
+        "timestamp": "2026-11-25T19:07:00+00:00",
+        "sha256": "3fadb11f0877b5cdd9bdb8c35f1535a9178c69f8b0d287ed3db61a05a627d3da",
+        "text": "Default credentials detected in the synthetic remote access review."
+      },
+      {
+        "source": "ELE-RTU-EVENT-03.txt",
+        "timestamp": "2026-11-25T19:14:00+00:00",
+        "sha256": "45ef87916858ff9125852e2afd4017fd048b6349eb255e670246bff5203bf888",
+        "text": "Cold restart recorded on the feeder controller."
+      },
+      {
+        "source": "ELE-NETWORK-REVIEW-04.txt",
+        "timestamp": "2026-11-25T19:21:00+00:00",
+        "sha256": "e15b4bd4de956cbe3ffb01b837f3f432bb7737468c209afb07eb0333082bd74c",
+        "text": "DNS tunneling reported by the network sensor. Network sniffing reported in the same investigation."
+      }
+    ],
+    "coverage": [
+      {
+        "technique": "T0846.002",
+        "level": "1",
+        "status": "Validated",
+        "implementation": "Tested",
+        "telemetry": "Fictional discovery record",
+        "test": "ELE-DEMO-TEST-01 (simulated)",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T1694.001",
+        "level": "2",
+        "status": "Gap",
+        "implementation": "Planned",
+        "telemetry": "Fictional access record",
+        "test": "",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0816",
+        "level": "2",
+        "status": "Validated",
+        "implementation": "Tested",
+        "telemetry": "Fictional rtu record",
+        "test": "ELE-DEMO-TEST-03 (simulated)",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0869.001",
+        "level": "3",
+        "status": "Gap",
+        "implementation": "Planned",
+        "telemetry": "Fictional network record",
+        "test": "",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      },
+      {
+        "technique": "T0842",
+        "level": "3",
+        "status": "Partial",
+        "implementation": "Implemented",
+        "telemetry": "Fictional network record",
+        "test": "",
+        "notes": "Synthetic coverage; not measured operational effectiveness."
+      }
+    ],
+    "tasks": [
+      {
+        "title": "Reconcile RTU restart and event logs",
+        "finding": "Remote access and controller resilience review",
+        "owner": "Substation engineering",
+        "due": "2026-12-05",
+        "status": "In progress",
+        "notes": "Fictional training task; no production change authorized."
+      },
+      {
+        "title": "Review feeder network boundary",
+        "finding": "Potential DMZ bypass to critical control assets",
+        "owner": "Demo network team",
+        "due": "2026-12-08",
+        "status": "Complete",
+        "notes": "Fictional training task; simulated completion only."
+      },
+      {
+        "title": "Document remote access credential review",
+        "finding": "Controller restart and remote access monitoring",
+        "owner": "Demo security team",
+        "due": "2026-12-11",
+        "status": "Open",
+        "notes": "Fictional training task; no production change authorized."
+      },
+      {
+        "title": "Close unsupported packet capture allegation",
+        "finding": "Substation time-source review",
+        "owner": "Utility network team",
+        "due": "2026-12-14",
+        "status": "Complete",
+        "notes": "Fictional training task; simulated completion only."
+      }
+    ],
+    "asset_techniques": [
+      {
+        "asset": "ELE-CTRL",
+        "domain": "ICS",
+        "technique": "T0846.002",
+        "status": "Confirmed",
+        "evidence": "ELE-DISCOVERY-01.txt (fictional)"
+      },
+      {
+        "asset": "ELE-ENG",
+        "domain": "ICS",
+        "technique": "T1694.001",
+        "status": "Candidate",
+        "evidence": "ELE-ACCESS-REVIEW-02.txt (fictional)"
+      },
+      {
+        "asset": "ELE-HMI",
+        "domain": "ICS",
+        "technique": "T0816",
+        "status": "Confirmed",
+        "evidence": "ELE-RTU-EVENT-03.txt (fictional)"
+      },
+      {
+        "asset": "ELE-NTP",
+        "domain": "ICS",
+        "technique": "T0869.001",
+        "status": "Candidate",
+        "evidence": "ELE-NETWORK-REVIEW-04.txt (fictional)"
+      },
+      {
+        "asset": "ELE-NTP",
+        "domain": "ICS",
+        "technique": "T0842",
+        "status": "Rejected",
+        "evidence": "ELE-NETWORK-REVIEW-04.txt (fictional)"
+      }
+    ],
+    "findings": [
+      {
+        "title": "Remote access and controller resilience review",
+        "detail": "Synthetic credential review and restart alert require approved remote-access and recovery validation.",
+        "reference": "ELE-ACCESS-REVIEW-02.txt; ELE-RTU-EVENT-03.txt",
+        "priority": "High",
+        "owner": "Substation engineering"
+      },
+      {
+        "title": "Potential DMZ bypass to critical control assets",
+        "detail": "Fictional recorded flow contradicts the declared zone policy; validate enforcement and actual reachability.",
+        "reference": "ELE-BOUNDARY-01",
+        "priority": "High",
+        "owner": "Demo network team"
+      },
+      {
+        "title": "Controller restart and remote access monitoring",
+        "detail": "Detection coverage is incomplete in the synthetic assessment.",
+        "reference": "Coverage records",
+        "priority": "Medium",
+        "owner": "Demo security team"
+      },
+      {
+        "title": "Substation time-source review",
+        "detail": "Review the fictional DNS anomaly and time-source communication records. No DNS compromise is confirmed.",
+        "reference": "ELE-NETWORK-REVIEW-04.txt",
+        "priority": "Medium",
+        "owner": "Utility network team"
+      }
+    ],
+    "zones": [
+      {
+        "name": "External",
+        "site": "Demo Electric Utility",
+        "slt": "1",
+        "sla": "1",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "Business",
+        "site": "Demo Electric Utility",
+        "slt": "2",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "DMZ",
+        "site": "Demo Electric Utility",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "OT Operations",
+        "site": "Demo Electric Utility",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "Substation Control",
+        "site": "Demo Electric Utility",
+        "slt": "3",
+        "sla": "1",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      },
+      {
+        "name": "Physical Process",
+        "site": "Demo Electric Utility",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Fictional workshop record; no certification.",
+        "notes": "Synthetic security level demonstration."
+      }
+    ],
+    "rules": [
+      {
+        "phrase": "feeder controller restart alert",
+        "technique": "T0816",
+        "notes": "Illustrative sector-specific literal rule; suppressed until reviewed.",
+        "required": "feeder",
+        "optional": "alert",
+        "exclude": "approved maintenance",
+        "protocol": "DNP3",
+        "proximity": "100",
+        "suppressed": "Yes"
+      }
+    ],
+    "vulnerabilities": [
+      {
+        "cve": "DEMO-ONLY (not a CVE)",
+        "asset": "ELE-CTRL",
+        "severity": "Unknown",
+        "kev": "Unknown",
+        "status": "Review",
+        "notes": "Placeholder for firmware advisory review; no real CVE, KEV status, or affected product claimed.",
+        "epss": "",
+        "percentile": "",
+        "intel_date": "",
+        "intel_summary": "Unvalidated fictional placeholder."
+      }
+    ],
+    "controls": [
+      {
+        "title": "Review industrial zone policy",
+        "framework": "IEC 62443",
+        "reference": "Original prompt; reference only",
+        "asset": "Substation Control",
+        "status": "Partial",
+        "evidence": "Fictional assessment record."
+      },
+      {
+        "title": "Review approved controller backups",
+        "framework": "NIST SP 800-82",
+        "reference": "Original prompt; reference only",
+        "asset": "ELE-CTRL",
+        "status": "Implemented",
+        "evidence": "Fictional assessment record."
+      },
+      {
+        "title": "Validate anomaly monitoring",
+        "framework": "D3FEND for OT",
+        "reference": "Analyst-authored prompt; no official mapping asserted",
+        "asset": "ELE-HMI",
+        "status": "Gap",
+        "evidence": "Fictional assessment record."
+      },
+      {
+        "title": "Review independent relay protection",
+        "framework": "Internal",
+        "reference": "Original analyst-authored prompt; reference only",
+        "asset": "ELE-RELAY",
+        "status": "Implemented",
+        "evidence": "Fictional protection test documentation (fictional)."
+      }
+    ],
+    "policies": [
+      {
+        "source": "Business",
+        "destination": "External",
+        "protocol": "HTTPS",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "2",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Business",
+        "destination": "DMZ",
+        "protocol": "RDP",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "DMZ",
+        "destination": "Substation Control",
+        "protocol": "RDP",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Substation Control",
+        "destination": "OT Operations",
+        "protocol": "OPC UA",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Substation Control",
+        "destination": "Physical Process",
+        "protocol": "Field I/O",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "OT Operations",
+        "destination": "DMZ",
+        "protocol": "SSH",
+        "decision": "Allow",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "External",
+        "destination": "Substation Control",
+        "protocol": "Any",
+        "decision": "Deny",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Business",
+        "destination": "Substation Control",
+        "protocol": "Any",
+        "decision": "Deny",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Substation Control",
+        "destination": "Business",
+        "protocol": "Any",
+        "decision": "Deny",
+        "notes": "Synthetic declared policy; not device configuration.",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo workshop record (fictional)"
+      },
+      {
+        "source": "Substation Control",
+        "destination": "OT Operations",
+        "protocol": "NTP",
+        "decision": "Allow",
+        "notes": "Fictional declared communication policy",
+        "slt": "3",
+        "sla": "2",
+        "sl_evidence": "Demo policy review"
+      }
+    ],
+    "intel_links": [
+      {
+        "domain": "ics",
+        "reference": "T0846.002",
+        "name": "Remote System Discovery: Broadcast Discovery",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0846/002/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T1694.001",
+        "name": "Insecure Credentials: Default Credentials",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T1694/001/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0816",
+        "name": "Device Restart/Shutdown",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0816/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0869.001",
+        "name": "Standard Application Layer Protocol: DNS",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0869/001/",
+        "notes": "Reference for fictional assessment."
+      },
+      {
+        "domain": "ics",
+        "reference": "T0842",
+        "name": "Network Sniffing",
+        "status": "Review",
+        "source": "https://attack.mitre.org/techniques/T0842/",
+        "notes": "Reference for fictional assessment."
+      }
+    ],
+    "assets": [
+      {
+        "name": "ELE-EXT",
+        "type": "Server",
+        "level": "5",
+        "zone": "External",
+        "ip": "203.0.113.1",
+        "subnet": "203.0.113.0/27",
+        "vlan": "50",
+        "vrf": "BUS",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "Medium",
+        "notes": "External business service | Synthetic asset; no live data.",
+        "hostname": "ele-ext",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "",
+        "location": "Demo Electric Utility / External",
+        "owner": "Demo network team",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "ELE-DEMO-001",
+        "gateway": "203.0.113.30",
+        "mac": "02:00:00:03:00:01"
+      },
+      {
+        "name": "ELE-BUS",
+        "type": "Server",
+        "level": "4",
+        "zone": "Business",
+        "ip": "203.0.113.33",
+        "subnet": "203.0.113.32/27",
+        "vlan": "40",
+        "vrf": "BUS",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "Medium",
+        "notes": "Business email / ERP | Synthetic asset; no live data.",
+        "hostname": "ele-bus",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "",
+        "location": "Demo Electric Utility / Business",
+        "owner": "Demo network team",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "ELE-DEMO-002",
+        "gateway": "203.0.113.62",
+        "mac": "02:00:00:03:00:02"
+      },
+      {
+        "name": "ELE-FW",
+        "type": "Firewall",
+        "level": "3.5",
+        "zone": "DMZ",
+        "ip": "203.0.113.65",
+        "subnet": "203.0.113.64/27",
+        "vlan": "35",
+        "vrf": "IDMZ",
+        "vendor": "Fictional demo equipment",
+        "protocol": "HTTPS",
+        "criticality": "High",
+        "notes": "Industrial firewall management | Synthetic asset; no live data.",
+        "hostname": "ele-fw",
+        "model": "Demo Firewall",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "",
+        "location": "Demo Electric Utility / DMZ",
+        "owner": "Demo network team",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "ELE-DEMO-003",
+        "gateway": "203.0.113.94",
+        "mac": "02:00:00:03:00:03"
+      },
+      {
+        "name": "ELE-JUMP",
+        "type": "Server",
+        "level": "3.5",
+        "zone": "DMZ",
+        "ip": "203.0.113.66",
+        "subnet": "203.0.113.64/27",
+        "vlan": "35",
+        "vrf": "IDMZ",
+        "vendor": "Fictional demo equipment",
+        "protocol": "RDP",
+        "criticality": "High",
+        "notes": "Approved jump server | Synthetic asset; no live data.",
+        "hostname": "ele-jump",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "",
+        "location": "Demo Electric Utility / DMZ",
+        "owner": "Demo network team",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "ELE-DEMO-004",
+        "gateway": "203.0.113.94",
+        "mac": "02:00:00:03:00:04"
+      },
+      {
+        "name": "ELE-HIST",
+        "type": "Historian",
+        "level": "3",
+        "zone": "OT Operations",
+        "ip": "203.0.113.97",
+        "subnet": "203.0.113.96/27",
+        "vlan": "30",
+        "vrf": "OT",
+        "vendor": "Fictional demo equipment",
+        "protocol": "OPC UA",
+        "criticality": "High",
+        "notes": "Grid historian | Synthetic asset; no live data.",
+        "hostname": "ele-hist",
+        "model": "Demo Historian",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "",
+        "location": "Demo Electric Utility / OT Operations",
+        "owner": "Substation engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "ELE-DEMO-005",
+        "gateway": "203.0.113.126",
+        "mac": "02:00:00:03:00:05"
+      },
+      {
+        "name": "ELE-SW",
+        "type": "Switch",
+        "level": "3",
+        "zone": "OT Operations",
+        "ip": "203.0.113.98",
+        "subnet": "203.0.113.96/27",
+        "vlan": "30",
+        "vrf": "OT",
+        "vendor": "Fictional demo equipment",
+        "protocol": "SSH",
+        "criticality": "High",
+        "notes": "OT distribution switch | Synthetic asset; no live data.",
+        "hostname": "ele-sw",
+        "model": "Demo Switch",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "",
+        "location": "Demo Electric Utility / OT Operations",
+        "owner": "Substation engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "ELE-DEMO-006",
+        "gateway": "203.0.113.126",
+        "mac": "02:00:00:03:00:06"
+      },
+      {
+        "name": "ELE-HMI",
+        "type": "HMI",
+        "level": "2",
+        "zone": "Substation Control",
+        "ip": "203.0.113.129",
+        "subnet": "203.0.113.128/27",
+        "vlan": "20",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "DNP3",
+        "criticality": "High",
+        "notes": "Substation HMI | Synthetic asset; no live data.",
+        "hostname": "ele-hmi",
+        "model": "Demo HMI",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "Feeder Bay A",
+        "location": "Demo Electric Utility / Substation Control",
+        "owner": "Substation engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "ELE-DEMO-007",
+        "gateway": "203.0.113.158",
+        "mac": "02:00:00:03:00:07"
+      },
+      {
+        "name": "ELE-ENG",
+        "type": "Engineering workstation",
+        "level": "2",
+        "zone": "Substation Control",
+        "ip": "203.0.113.130",
+        "subnet": "203.0.113.128/27",
+        "vlan": "20",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "DNP3, RDP",
+        "criticality": "High",
+        "notes": "Relay engineering | Synthetic asset; no live data.",
+        "hostname": "ele-eng",
+        "model": "Demo Engineering workstation",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "Feeder Bay A",
+        "location": "Demo Electric Utility / Substation Control",
+        "owner": "Substation engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "ELE-DEMO-008",
+        "gateway": "203.0.113.158",
+        "mac": "02:00:00:03:00:08"
+      },
+      {
+        "name": "ELE-CTRL",
+        "type": "RTU",
+        "level": "1",
+        "zone": "Substation Control",
+        "ip": "203.0.113.161",
+        "subnet": "203.0.113.160/27",
+        "vlan": "10",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "DNP3",
+        "criticality": "Critical",
+        "notes": "Feeder RTU | Synthetic asset; no live data.",
+        "hostname": "ele-ctrl",
+        "model": "Demo RTU",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "Feeder Bay A",
+        "location": "Demo Electric Utility / Substation Control",
+        "owner": "Substation engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "ELE-DEMO-009",
+        "gateway": "203.0.113.190",
+        "mac": "02:00:00:03:00:09"
+      },
+      {
+        "name": "ELE-IO",
+        "type": "Remote I/O",
+        "level": "1",
+        "zone": "Substation Control",
+        "ip": "203.0.113.162",
+        "subnet": "203.0.113.160/27",
+        "vlan": "10",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "DNP3",
+        "criticality": "High",
+        "notes": "Remote I/O rack | Synthetic asset; no live data.",
+        "hostname": "ele-io",
+        "model": "Demo Remote I/O",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "Feeder Bay A",
+        "location": "Demo Electric Utility / Substation Control",
+        "owner": "Substation engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "ELE-DEMO-010",
+        "gateway": "203.0.113.190",
+        "mac": "02:00:00:03:00:0a"
+      },
+      {
+        "name": "ELE-SENSOR",
+        "type": "Sensor",
+        "level": "0",
+        "zone": "Physical Process",
+        "ip": "",
+        "subnet": "",
+        "vlan": "",
+        "vrf": "",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Field I/O",
+        "criticality": "Critical",
+        "notes": "Current sensor | Synthetic asset; no live data.",
+        "hostname": "",
+        "model": "Demo Sensor",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "Feeder Bay A",
+        "location": "Demo Electric Utility / Physical Process",
+        "owner": "Substation engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "ELE-DEMO-011"
+      },
+      {
+        "name": "ELE-ACT",
+        "type": "Actuator",
+        "level": "0",
+        "zone": "Physical Process",
+        "ip": "",
+        "subnet": "",
+        "vlan": "",
+        "vrf": "",
+        "vendor": "Fictional demo equipment",
+        "protocol": "Field I/O",
+        "criticality": "Critical",
+        "notes": "Breaker actuator | Synthetic asset; no live data.",
+        "hostname": "",
+        "model": "Demo Actuator",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "Feeder Bay A",
+        "location": "Demo Electric Utility / Physical Process",
+        "owner": "Substation engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "ELE-DEMO-012"
+      },
+      {
+        "name": "ELE-RELAY",
+        "type": "Controller",
+        "level": "1",
+        "zone": "Substation Control",
+        "ip": "203.0.113.163",
+        "subnet": "203.0.113.160/27",
+        "vlan": "10",
+        "vrf": "CONTROL",
+        "vendor": "Fictional demo equipment",
+        "protocol": "IEC 61850",
+        "criticality": "Critical",
+        "notes": "Feeder protection relay | Fictional asset.",
+        "hostname": "ele-relay",
+        "model": "Demo Controller",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "Substation Control",
+        "location": "Demo Electric Utility / Substation Control",
+        "owner": "Substation protection engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "High",
+        "crown_jewel": "Yes",
+        "serial": "ELE-DEMO-013",
+        "gateway": "203.0.113.190",
+        "mac": "02:00:00:03:00:0d"
+      },
+      {
+        "name": "ELE-NTP",
+        "type": "Server",
+        "level": "3",
+        "zone": "OT Operations",
+        "ip": "203.0.113.99",
+        "subnet": "203.0.113.96/27",
+        "vlan": "30",
+        "vrf": "OT",
+        "vendor": "Fictional demo equipment",
+        "protocol": "NTP",
+        "criticality": "High",
+        "notes": "Substation time source | Fictional asset.",
+        "hostname": "ele-ntp",
+        "model": "Demo Server",
+        "firmware": "Demo version (not actual)",
+        "site": "Demo Electric Utility",
+        "cell": "OT Operations",
+        "location": "Demo Electric Utility / OT Operations",
+        "owner": "Substation protection engineering",
+        "lifecycle": "In service (demo)",
+        "backup": "2026-11-01 (simulated)",
+        "safety": "Review",
+        "crown_jewel": "No",
+        "serial": "ELE-DEMO-014",
+        "gateway": "203.0.113.126",
+        "mac": "02:00:00:03:00:0e"
+      }
+    ],
+    "events": [
+      {
+        "timestamp": "2026-11-25T19:00:00+00:00",
+        "utc": "2026-11-25T19:00:00+00:00",
+        "original": "Broadcast discovery detected on the substation control network.",
+        "source": "ELE-ENG",
+        "destination": "ELE-CTRL",
+        "protocol": "DNP3",
+        "action": "Review",
+        "message": "Broadcast discovery detected on the substation control network.",
+        "format": "Fictional discovery"
+      },
+      {
+        "timestamp": "2026-11-25T19:07:00+00:00",
+        "utc": "2026-11-25T19:07:00+00:00",
+        "original": "Default credentials detected in the synthetic remote access review.",
+        "source": "ELE-JUMP",
+        "destination": "ELE-ENG",
+        "protocol": "RDP",
+        "action": "Review",
+        "message": "Default credentials detected in the synthetic remote access review.",
+        "format": "Fictional access-review"
+      },
+      {
+        "timestamp": "2026-11-25T19:14:00+00:00",
+        "utc": "2026-11-25T19:14:00+00:00",
+        "original": "Cold restart recorded on the feeder controller.",
+        "source": "ELE-CTRL",
+        "destination": "ELE-HMI",
+        "protocol": "DNP3",
+        "action": "Review",
+        "message": "Cold restart recorded on the feeder controller.",
+        "format": "Fictional rtu-event"
+      },
+      {
+        "timestamp": "2026-11-25T19:21:00+00:00",
+        "utc": "2026-11-25T19:21:00+00:00",
+        "original": "DNS tunneling reported by the network sensor. Network sniffing reported in the same investigation.",
+        "source": "ELE-SW",
+        "destination": "ELE-NTP",
+        "protocol": "DNS",
+        "action": "Review",
+        "message": "DNS tunneling reported by the network sensor. Network sniffing reported in the same investigation.",
+        "format": "Fictional network-review"
+      }
+    ],
+    "hits": {
+      "T0846.002": {
+        "score": 7,
+        "evidence": [
+          "OT rule [observed]: Broadcast discovery detected on the substation control network. (Text asserts observation; not independently verified)",
+          "Name match [mentioned]: Broadcast discovery detected on the substation control network. (Reference/name alone is not observed behavior)"
+        ],
+        "signals": [
+          "OT rule",
+          "Name match"
+        ],
+        "status": "Confirmed",
+        "notes": "Fictional training record ELE-DISCOVERY-01.txt; simulated analyst confirmation only.",
+        "score_breakdown": {
+          "OT rule": 4,
+          "Name match": 3
+        },
+        "evidence_spans": [
+          {
+            "start": 0,
+            "end": 19,
+            "context_start": 0,
+            "text": "Broadcast discovery detected on the substation control network.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-19"
+          },
+          {
+            "start": 0,
+            "end": 19,
+            "context_start": 0,
+            "text": "Broadcast discovery detected on the substation control network.",
+            "kind": "Name match",
+            "category": "mentioned",
+            "reason": "Reference/name alone is not observed behavior",
+            "weight": 3,
+            "rule_id": ""
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-19"
+        ],
+        "validation": "Simulated analyst confirmed — demo only",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "3edb1a81ec8c641517169d98c3e754078c5ffaf0c662c97b001365a97c69fa1e",
+        "catalog_version": "20"
+      },
+      "T1694.001": {
+        "score": 7,
+        "evidence": [
+          "OT rule [observed]: Default credentials detected in the synthetic remote access review. (Text asserts observation; not independently verified)",
+          "Name match [mentioned]: Default credentials detected in the synthetic remote access review. (Reference/name alone is not observed behavior)"
+        ],
+        "signals": [
+          "OT rule",
+          "Name match"
+        ],
+        "status": "Candidate",
+        "notes": "Fictional training record ELE-ACCESS-REVIEW-02.txt; candidate; verify independently.",
+        "score_breakdown": {
+          "OT rule": 4,
+          "Name match": 3
+        },
+        "evidence_spans": [
+          {
+            "start": 65,
+            "end": 84,
+            "context_start": 65,
+            "text": "Default credentials detected in the synthetic remote access review.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-04"
+          },
+          {
+            "start": 65,
+            "end": 84,
+            "context_start": 65,
+            "text": "Default credentials detected in the synthetic remote access review.",
+            "kind": "Name match",
+            "category": "mentioned",
+            "reason": "Reference/name alone is not observed behavior",
+            "weight": 3,
+            "rule_id": ""
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-04"
+        ],
+        "validation": "Unvalidated — analyst review required",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "3edb1a81ec8c641517169d98c3e754078c5ffaf0c662c97b001365a97c69fa1e",
+        "catalog_version": "20"
+      },
+      "T0816": {
+        "score": 4,
+        "evidence": [
+          "OT rule [observed]: Cold restart recorded on the feeder controller. (Text asserts observation; not independently verified)"
+        ],
+        "signals": [
+          "OT rule"
+        ],
+        "status": "Confirmed",
+        "notes": "Fictional training record ELE-RTU-EVENT-03.txt; simulated analyst confirmation only.",
+        "score_breakdown": {
+          "OT rule": 4
+        },
+        "evidence_spans": [
+          {
+            "start": 134,
+            "end": 146,
+            "context_start": 134,
+            "text": "Cold restart recorded on the feeder controller.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-11"
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-11"
+        ],
+        "validation": "Simulated analyst confirmed — demo only",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "3edb1a81ec8c641517169d98c3e754078c5ffaf0c662c97b001365a97c69fa1e",
+        "catalog_version": "20"
+      },
+      "T0869.001": {
+        "score": 4,
+        "evidence": [
+          "OT rule [observed]: DNS tunneling reported by the network sensor. (Text asserts observation; not independently verified)"
+        ],
+        "signals": [
+          "OT rule"
+        ],
+        "status": "Candidate",
+        "notes": "Fictional training record ELE-NETWORK-REVIEW-04.txt; candidate; verify independently.",
+        "score_breakdown": {
+          "OT rule": 4
+        },
+        "evidence_spans": [
+          {
+            "start": 183,
+            "end": 196,
+            "context_start": 183,
+            "text": "DNS tunneling reported by the network sensor.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-23"
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-23"
+        ],
+        "validation": "Unvalidated — analyst review required",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "3edb1a81ec8c641517169d98c3e754078c5ffaf0c662c97b001365a97c69fa1e",
+        "catalog_version": "20"
+      },
+      "T0842": {
+        "score": 7,
+        "evidence": [
+          "OT rule [observed]: Network sniffing reported in the same investigation. (Text asserts observation; not independently verified)",
+          "Name match [mentioned]: Network sniffing reported in the same investigation. (Reference/name alone is not observed behavior)"
+        ],
+        "signals": [
+          "OT rule",
+          "Name match"
+        ],
+        "status": "Rejected",
+        "notes": "Fictional training record ELE-NETWORK-REVIEW-04.txt; simulated analyst rejection: insufficient corroboration.",
+        "score_breakdown": {
+          "OT rule": 4,
+          "Name match": 3
+        },
+        "evidence_spans": [
+          {
+            "start": 229,
+            "end": 245,
+            "context_start": 229,
+            "text": "Network sniffing reported in the same investigation.",
+            "kind": "OT rule",
+            "category": "observed",
+            "reason": "Text asserts observation; not independently verified",
+            "weight": 4,
+            "rule_id": "builtin-12"
+          },
+          {
+            "start": 229,
+            "end": 245,
+            "context_start": 229,
+            "text": "Network sniffing reported in the same investigation.",
+            "kind": "Name match",
+            "category": "mentioned",
+            "reason": "Reference/name alone is not observed behavior",
+            "weight": 3,
+            "rule_id": ""
+          }
+        ],
+        "confidence": "Low",
+        "evidence_type": "observed",
+        "rule_ids": [
+          "builtin-12"
+        ],
+        "validation": "Simulated analyst rejected — demo only",
+        "catalog_sha256": "78e78729f21f8d3ea365ab22a8b37a69fd798b2f1ee8d9d2615bd5091734934b",
+        "rule_set_version": "3.1.0",
+        "custom_rules_sha256": "3edb1a81ec8c641517169d98c3e754078c5ffaf0c662c97b001365a97c69fa1e",
+        "catalog_version": "20"
+      }
+    },
+    "dataset": "Offline ATT&CK v20-series matrix snapshot • 2026-11-28 (titles and tactics only; exact patch not pinned)",
+    "version": "20",
+    "analyst": "Demo Electric Utility training analyst (fictional)"
+  }
+}

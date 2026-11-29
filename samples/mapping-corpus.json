@@ -1,0 +1,17 @@
+[
+  {"text":"A port scan was detected on the PLC network.","expected":["T0846.001"]},
+  {"text":"No evidence of port scan was found.","expected":[]},
+  {"text":"During approved maintenance an online edit was performed.","expected":[]},
+  {"text":"Unexpected online edit was recorded on the controller.","expected":["T0843.002"]},
+  {"text":"An unauthorized Modbus write was observed.","expected":["T1692.001"]},
+  {"text":"No evidence of unauthorized Modbus write was identified.","expected":[]},
+  {"text":"Adversaries may use DNS tunneling.","expected":[]},
+  {"text":"DNS tunneling was detected in traffic.","expected":["T0869.001"]},
+  {"text":"Loss of safety was not observed.","expected":[]},
+  {"text":"The PLC setpoint was modified.","expected":["T0836"]},
+  {"text":"Default credentials were identified on the HMI.","expected":["T1694.001"]},
+  {"text":"A technician should prevent alarm suppression.","expected":[]},
+  {"text":"Historical report described a denial of service.","expected":[]},
+  {"text":"T0846.002 is a technique reference.","expected":["T0846.002"]},
+  {"text":"Normal temperature measurement and regular traffic.","expected":[]}
+]

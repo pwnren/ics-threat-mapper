@@ -1,0 +1,3 @@
+name,type,level,zone,ip,subnet,vlan,vrf,vendor,model,firmware,criticality,protocol,location
+DEMO-PLC,PLC,1,Control,192.0.2.20,192.0.2.0/24,200,OT,Example vendor,Synthetic controller,Demo only,Critical,Modbus TCP,Test line
+DEMO-HMI,HMI,2,Control,192.0.2.21,192.0.2.0/24,200,OT,Example vendor,Synthetic HMI,Demo only,High,Modbus TCP,Test line

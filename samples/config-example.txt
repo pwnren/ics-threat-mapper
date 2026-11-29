@@ -1,0 +1,6 @@
+! Synthetic example only. Do not deploy.
+ip http server
+line vty 0 4
+ transport input telnet
+ip access-list extended DEMO
+ permit ip any any
