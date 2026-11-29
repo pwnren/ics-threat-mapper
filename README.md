@@ -1,6 +1,8 @@
-# ICS Threat Mapper v3.1
+ ICS Threat Mapper v3.1
 
 Independent local defensive security utility for mapping evidence to MITRE ATT&CK® for ICS techniques. Not endorsed by MITRE. Single-user localhost preview, not a shared service or production-certified application.
+
+![Overview](screenshots/dashboard.PNG)
 
 ## Quick start
 
@@ -11,7 +13,7 @@ Independent local defensive security utility for mapping evidence to MITRE ATT&C
 
 Optional encrypted backups: `python -m pip install cryptography`.
 
-**Air-gapped** Use the official Python embeddable ZIP (verify publisher and SHA-256), and install `cryptography` from pre downloaded wheels into a normal offline Python install if you need encryption.
+**Air gapped** Use the official Python embeddable ZIP (verify publisher and SHA-256), and install `cryptography` from pre downloaded wheels into a normal offline Python install if you need encryption.
 
 ## Workflow
 
@@ -21,6 +23,10 @@ Optional encrypted backups: `python -m pip install cryptography`.
 
 For a quick demo, go to **Assessment workspace**, pick a fictional facility, and click **Load Demo Project**. Save it under a name to create the local SQLite database. Save explicitly before switching projects or exiting.
 
+### Threat Mapping & Analyst Review
+
+![Threat Mapping and Review](screenshots/review.PNG)
+
 ## Features
 
 - **Assessment:** asset inventory, Purdue placement, topology, flows, zone policies, passive segmentation and limited config checks (Cisco/Arista/Palo Alto set format), detection coverage, control assessment, findings, risk calculator, remediation tracker.
@@ -29,6 +35,31 @@ For a quick demo, go to **Assessment workspace**, pick a fictional facility, and
 - **Reporting:** 18-sheet Excel, printable HTML (use Print to PDF), JSON backup/restore, project comparison, optional AES-256-GCM encrypted backups (12+ character passphrase, not recoverable).
 
 All input is passive: no active scans or device commands. Mappings, topology and flows are analyst-declared records, not discovery or proof of reachability.
+
+### Industrial Network Diagram
+
+![Industrial Network Diagram](screenshots/network%20diagram.PNG)
+
+<details>
+<summary><b>Purdue Model</b></summary>
+
+![Purdue Model](screenshots/purdue.PNG)
+
+</details>
+
+<details>
+<summary><b>Detection Coverage</b></summary>
+
+![Detection Coverage](screenshots/detectioncov.PNG)
+
+</details>
+
+<details>
+<summary><b>Industrial Assessment Reporting</b></summary>
+
+![Assessment Reporting](screenshots/demo.PNG)
+
+</details>
 
 ## Knowledge base
 
@@ -42,9 +73,12 @@ The embedded ICS catalog (78 techniques, 26 sub-techniques, 12 tactics) covers t
 
 Imports are capped at 80 MB and are structurally checked, not cryptographically verified. Verify sources and licenses yourself. Enterprise and D3FEND data are empty until imported.
 
-## Upgrading from v2.1–v3.0
+<details>
+<summary><b>ICS Threat Matrix</b></summary>
 
-Close the app, back up `workspace.sqlite3` and `ics-attack.json`, then copy them into the new v3.1 folder. Test with the synthetic project before importing real data.
+![ICS Threat Matrix](screenshots/icsmatrix.PNG)
+
+</details>
 
 ## Security notes
 
@@ -55,19 +89,17 @@ Close the app, back up `workspace.sqlite3` and `ics-attack.json`, then copy them
 
 ## Limitations
 
-This is an analyst review aid. It is not a compliance certification and does not validate live systems. Automated mappings require independent validation. Not implemented: full vendor parsing, advanced event correlation, CPE/version applicability matching, native PDF, complete audit trails, database encryption, and automated IEC 62443/NIST assessment. Syslog timestamps without year or timezone need explicit inputs, so don't use unverified timestamps for incident chronology.
+This is an analyst review aid. It is not a compliance certification and does not validate live systems. Automated mappings require independent validation. Not implemented: full vendor parsing, advanced event correlation, CPE/version applicability matching, native PDF, complete audit trails, database encryption, and automated IEC 62443/NIST assessment. Syslog timestamps without year or time zone need explicit inputs, so don't use unverified timestamps for incident chronology.
 
 ## Legal, attribution & disclaimer
 
-This project uses MITRE ATT&CK® for ICS for industrial cybersecurity threat mapping and analysis.
+This project uses MITRE ATT&CK for ICS for industrial cybersecurity threat mapping and analysis.
 
 © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.
 
 MITRE ATT&CK® and ATT&CK® are registered trademarks of The MITRE Corporation. This independent project is not affiliated with, sponsored by, or endorsed by The MITRE Corporation.
 
 Application code is under the [MIT License](LICENSE). MITRE material is excluded from that license and remains subject to [MITRE's license and disclaimers](LICENSE-MITRE.txt). See [third-party notices](THIRD-PARTY-NOTICES.md). Retain the MITRE notice and license with any copies of MITRE data, including exports.
-
-See `SBOM.cdx.json` and `SHA256SUMS.txt` for the source inventory and file hashes.
 
 ### References
 
