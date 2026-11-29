@@ -1,6 +1,6 @@
 # ICS Threat Mapper v3.1
 
-Independent local defensive security utility for mapping evidence to MITRE ATT&CK® for ICS techniques. Not endorsed by MITRE. Single-user localhost preview, not a shared service or production application.
+Independent local defensive security utility for mapping evidence to MITRE ATT&CK® for ICS techniques. Not endorsed by MITRE. Local host preview, not a shared service or production application.
 
 ![Project Overview](screenshots/dashboard.PNG)
 
@@ -8,7 +8,7 @@ Independent local defensive security utility for mapping evidence to MITRE ATT&C
 
 1. Extract the ZIP and keep all files together.
 2. Install Python 3.11+ (no pip packages needed for core use).
-3. Windows: double-click `Launch-ICS-Threat-Mapper.bat` (or run the `.ps1`, subject to your org's policy). Any OS: `python3 ics_mapper.py`.
+3. Windows: double click `Launch-ICS-Threat-Mapper.bat` (or run the `.ps1`, subject to your org's policy). Any OS: `python3 ics_mapper.py`.
 4. Your browser opens a local loopback address. Keep the terminal open; Ctrl+C stops the app.
 
 Optional encrypted backups: `python -m pip install cryptography`.
