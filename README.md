@@ -85,11 +85,33 @@ Imports are capped at 80 MB and are structurally checked, not cryptographically 
 - Projects, databases, migration backups and plaintext exports are **unencrypted**. Keep them in an access-controlled, account-private folder and never publish them.
 - Feed downloads allow only approved HTTPS hosts and ignore system proxy settings (use local import behind a proxy).
 
+## Future Roadmap
+
+Future development will focus on expanding vendor specific intelligence, industrial protocol coverage, and evidence based threat mapping.
+
+**Industrial Vendor Intelligence**
+- Rockwell Automation (Allen Bradley and FactoryTalk), Siemens, Schneider Electric, Honeywell and GE Vernova
+- Vendor specific asset templates and security hardening assessments
+- Offline vendor security advisory imports
+- Hardware and firmware vulnerability matching
+
+**Industrial Protocol Intelligence**
+- Expanded EtherNet/IP, CIP, CIP Security, Modbus, OPC UA, DNP3, PROFINET, S7, BACnet, EtherCAT, and IEC 61850 coverage
+- Expanded industrial protocol threat mapping rules
+- Enhanced protocol-specific security assessments
+- Improved industrial protocol and vulnerability correlation
+
+**Security Assessment and Reporting**
+- Enhanced vendor specific evidence recognition and correlation
+- Engineering workstation, authentication, and access control assessments
+- Expanded detection coverage mapping
+- Vendor specific assessment and remediation reports
+
 ## Limitations
 
 This is an analyst review aid. It is not a compliance certification and does not validate live systems. Automated mappings require independent validation. Not implemented: full vendor parsing, advanced event correlation, CPE/version applicability matching, native PDF, complete audit trails, database encryption, and automated IEC 62443/NIST assessment. Syslog timestamps without year or timezone need explicit inputs, so don't use unverified timestamps for incident chronology.
 
-## Legal, attribution & disclaimer
+## Attribution & disclaimer
 
 This project uses MITRE ATT&CK® for ICS for industrial cybersecurity threat mapping and analysis.
 
