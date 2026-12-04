@@ -1,6 +1,27 @@
 # ICS Threat Mapper v3.1
 
-Independent local defensive security utility for mapping evidence to MITRE ATT&CK® for ICS techniques. Not endorsed by MITRE. Local host preview, not a shared service or production application.
+**Open-Source OT/ICS Cybersecurity Assessment & Engineering Intelligence Platform**
+
+ICS Threat Mapper is an offline first cybersecurity
+assessment utility designed for operational technology (OT),
+industrial control systems (ICS), and critical infrastructure
+environments.
+
+The platform combines industrial network architecture assessments,
+Purdue Model visualization, segmentation analysis, configuration
+security checks, vulnerability intelligence, evidence based MITRE
+ATT&CK® for ICS mapping, detection coverage, and remediation planning
+within a local assessment workspace.
+
+Designed to complement existing enterprise OT cybersecurity
+solutions without requiring continuous monitoring, active scanning,
+mandatory cloud services, or commercial subscriptions.
+
+All assessments are passive and analyst driven.
+
+Not affiliated with or endorsed by MITRE. Intended for use on a
+trusted local workstation, not as a shared service or production
+monitoring application.
 
 ![Project Overview](screenshots/dashboard.PNG)
 
@@ -89,23 +110,37 @@ Imports are capped at 80 MB and are structurally checked, not cryptographically 
 
 Future development will focus on expanding vendor specific intelligence, industrial protocol coverage, and evidence based threat mapping.
 
-**Industrial Vendor Intelligence**
-- Rockwell Automation (Allen Bradley and FactoryTalk), Siemens, Schneider Electric, Honeywell and GE Vernova
-- Vendor specific asset templates and security hardening assessments
-- Offline vendor security advisory imports
-- Hardware and firmware vulnerability matching
+### Local AI & Engineering Intelligence
+- Optional local AI through Ollama and LM Studio
+- RAG, document indexing, and vendor-specific knowledge bases
+- Evidence-based configuration analysis and specialized analyst roles
+- Deterministic validation, source citations, and analyst approval
 
-**Industrial Protocol Intelligence**
-- Expanded EtherNet/IP, CIP, CIP Security, Modbus, OPC UA, DNP3, PROFINET, S7, BACnet, EtherCAT, and IEC 61850 coverage
-- Expanded industrial protocol threat mapping rules
-- Enhanced protocol-specific security assessments
-- Improved industrial protocol and vulnerability correlation
+### Industrial Vendor & Protocol Intelligence
+- Rockwell Automation, Allen-Bradley, FactoryTalk, Siemens,
+  Schneider Electric, Honeywell, GE Vernova, ABB, and others
+- Expanded EtherNet/IP, CIP, Modbus, OPC UA, DNP3, PROFINET,
+  S7, BACnet, EtherCAT, and IEC 61850 coverage
+- Vendor-specific hardening assessments and asset templates
+- Hardware, firmware, and protocol vulnerability correlation
 
-**Security Assessment and Reporting**
-- Enhanced vendor specific evidence recognition and correlation
-- Engineering workstation, authentication, and access control assessments
-- Expanded detection coverage mapping
-- Vendor specific assessment and remediation reports
+### Vulnerability & Threat Intelligence
+- Offline CVE database and optional live verification
+- Expanded KEV, EPSS, CSAF, and vendor advisory integration
+- Product and firmware vulnerability matching
+- Enhanced MITRE ATT&CK for ICS and D3FEND correlation
+
+### API & MCP Integrations
+- Optional REST API and Model Context Protocol (MCP) support
+- Public intelligence and authorized enterprise integrations
+- Restricted, read only access with evidence provenance
+
+### Security Assessment & Data Protection
+- Expanded multi vendor configuration and segmentation analysis
+- Offline network reachability modeling
+- Enhanced detection coverage and remediation reporting
+- Multi site assessment management
+- Improved data protection, signed knowledge packs, and audit logging
 
 ## Limitations
 
