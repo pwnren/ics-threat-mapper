@@ -14,9 +14,9 @@
 >
 > ICS Threat Mapper is an independent, open source OT/ICS cybersecurity research and development project.
 >
-> This release is intended for research, education, demonstration, laboratory testing, evaluation, and community feedback.
+> This release is intended for research, education, demonstration, lab testing, evaluation, and community feedback.
 >
-> Features may be incomplete, experimental, or subject to change. All assessment results require independent validation by a qualified practitioner.
+> Features may be incomplete, experimental, or subject to change.
 >
 
 ## Overview
