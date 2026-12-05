@@ -16,7 +16,7 @@
 >
 > This release is intended for research, education, demonstration, laboratory testing, evaluation, and community feedback.
 >
-> Features may be incomplete, experimental, or subject to change. All assessment results require independent validation by a qualified practitioner.
+> Features may be incomplete, experimental, or subject to change. 
 >
 
 ## Overview
