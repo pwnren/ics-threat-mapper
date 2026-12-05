@@ -1,4 +1,4 @@
-# Examples/Demos
+# Examples
 
 - Select one of three demo projects from Assessment workspace > Dashboard > Load Demo Project, or use Import project JSON with a file from `demo-projects/`.
 - Paste `events.csv` into Timeline / log import > Import logs, choosing CSV.
