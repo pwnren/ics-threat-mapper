@@ -14,6 +14,29 @@
 > Intended for research, education, lab testing, evaluation, and community feedback.
 >
 
+## Active Development & Future Roadmap
+
+> [!IMPORTANT]
+> **The next major version (v4.x) of ICS Threat Mapper is currently under private development.**
+>
+> The public v3.1 release remains available for research, education, and evaluation. If you are an OT/ICS cybersecurity professional, industrial network engineer, automation specialist, or researcher interested in accessing the private development version, collaborating, or providing feedback, please reach out to [me directly](https://github.com/pwnren).
+
+The next generation of ICS Threat Mapper is being developed as an offline-first OT/ICS cybersecurity assessment and engineering intelligence platform, with an emphasis on evidence-based analysis, industrial vendor intelligence, data privacy, and analyst-controlled decisions.
+
+| Development Area | Planned Capabilities |
+|---|---|
+| Local AI & RAG | Optional Ollama and LM Studio integration, local document retrieval, cited answers, evidence validation, and analyst review |
+| Industrial Knowledge Base | Import and analyze equipment manuals, vendor hardening guides, security advisories, and authorized reference documents; advanced PDF and table extraction with offline OCR |
+| Industrial Vendor Intelligence | Expanded vendor-specific asset recognition and security assessment rules for Rockwell Automation, Siemens, Schneider Electric, Honeywell, GE Vernova, ABB, and others |
+| Vulnerability Intelligence | Offline CVE verification, model and firmware applicability, vendor CSAF advisories, CISA KEV, FIRST EPSS, and NIST NVD correlation |
+| Threat Mapping & Detection | Expanded evidence-based MITRE ATT&CK for ICS and D3FEND correlation, detection coverage, and remediation guidance |
+| Industrial Protocols | Expanded CIP, EtherNet/IP, Modbus, OPC UA, DNP3, PROFINET, S7, BACnet, EtherCAT, and IEC 61850 coverage |
+| Security Assessments | Expanded passive configuration analysis, Purdue Model segmentation, zones and conduits, and future standards-aligned assessment workflows (NIST SP 800-82 and IEC 62443) |
+| Security & Data Protection | Signed knowledge and vendor rule packs, auditability, credential redaction, and improved local data protection |
+| Integrations & Reporting | Exploratory REST API and MCP support, expanded assessment reporting, and remediation planning |
+
+Development remains focused on **offline-first operation, optional local AI, passive assessment, and human validation**. These capabilities are at different stages of development and validation; they are not necessarily available in the public v3.1 release. The private version is experimental and is not intended for production use. No release date has been announced.
+
 ## Overview
 
 ICS Threat Mapper is an independent, offline cybersecurity assessment platform designed for operational technology (OT), industrial control systems (ICS), and critical infrastructure environments.
@@ -125,22 +148,6 @@ External intelligence sources:
 - [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 - [FIRST EPSS](https://www.first.org/epss/)
 - [NIST NVD](https://nvd.nist.gov/)
-
-## Future Development
-
-The next major version is under active development.
-
-| Development Area | Planned Capabilities |
-|---|---|
-| Local AI | Optional Ollama and LM Studio integration, RAG and evidence validation |
-| Vendor Intelligence | Rockwell, Siemens, Schneider Electric, Honeywell, GE Vernova, ABB and additional vendors |
-| Industrial Protocols | CIP, EtherNet/IP, Modbus, OPC UA, DNP3, PROFINET, S7, BACnet and others |
-| Vulnerability Intelligence | Offline CVE verification, firmware applicability and vendor advisories |
-| Security Assessment | Expanded configuration analysis, segmentation validation and detection coverage |
-| Data Protection | Signed knowledge packs, improved auditing and data protection |
-| Integrations | Exploratory REST API and MCP support |
-
-These capabilities are planned or under development and are not necessarily available in v3.1.
 
 ## Security & Limitations
 
