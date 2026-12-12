@@ -17,9 +17,9 @@
 ## Active Development & Future Roadmap
 
 > [!IMPORTANT]
-> **The next major version (v4.x) of ICS Threat Mapper is currently under private development.**
+> **The next major version (v4.0) of ICS Threat Mapper is currently under private development.**
 >
-> The public v3.1 release remains available for research, education, and evaluation. If you are an OT/ICS cybersecurity professional, industrial network engineer, automation specialist, or researcher interested in accessing the private development version, collaborating, or providing feedback, please reach out to [me directly on LinkedIn](https://www.linkedin.com/in/tomrenslow).
+> The public v3.1 release remains available for research, education, and evaluation. If you are an OT/ICS cybersecurity professional, industrial network engineer, or researcher interested in accessing the private development version, collaborating, or providing feedback, please reach out to [me directly on LinkedIn](https://www.linkedin.com/in/tomrenslow/).
 
 The next generation of ICS Threat Mapper is being developed as an offline-first OT/ICS cybersecurity assessment and engineering intelligence platform, with an emphasis on evidence-based analysis, industrial vendor intelligence, data privacy, and analyst-controlled decisions.
 
